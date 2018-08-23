@@ -7,7 +7,7 @@ This Wiki is aimed at supporting the EPP Service specification, especially in re
 | EPP           | Production    | Sandbox       |
 | ------------- | ------------- | ------------- |
 | Service version      | 2.2.4         | 2.3.2         |
-| XSD revision           | [2.0](https://github.com/DK-Hostmaster/epp-xsd-files/releases/tag/2.0)            | [2.3](https://github.com/DK-Hostmaster/epp-xsd-files/releases/tag/2.3)           |
+| XSD revision           | [2.0](https://github.com/DK-Hostmaster/epp-xsd-files/releases/tag/2.0)            | [2.4](https://github.com/DK-Hostmaster/epp-xsd-files/releases/tag/2.4)           |
 | Specification revision | [2.5](https://github.com/DK-Hostmaster/epp-service-specification/releases/tag/2.5)         | [2.5](https://github.com/DK-Hostmaster/epp-service-specification/releases/tag/2.5) (_please see footnotes_)        |
 
 1.  The newly introduced `dkhm:url` is not currently supported in release 2.3.X. The parameter can be handled and is specified, but is currently not conveyed from the back end system
