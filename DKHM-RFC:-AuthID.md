@@ -68,4 +68,4 @@ The rationale for naming the attribute `operation` would be to convey the operat
   </command>
 </epp>
 ```
-_do note that the revision number of the XSD is not official, but is a revision candidate and it might change, depending on the actual implementation._
+:exclamation: _Do note that the revision number of the XSD is not official, but is a revision candidate and it might change, depending on the actual implementation._
