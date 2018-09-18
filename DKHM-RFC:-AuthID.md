@@ -1,3 +1,23 @@
+# Introduction
+
+This is a draft for an extension to handle AuthID for nameserver changes for the DK Hostmaster EPP service.
+
+The extension is made to `domain:update`, but since `domain:update` supports several different operations/sub-commands such as:
+
+* change registrant for domain
+* add nameserver to domain
+* remove nameserver from domain
+* add admin contact
+* remove admin contact
+* add billing contact
+* remove billing contact
+
+And the fact that AuthID is only supported for the `change` sub-command, we need to differentiate the target operation to be authorised.
+
+So the extension is aimed at transporting the `authId`(authorisation token) and an indication of the operation, which can be further extended to support more of the operations/sub-commands from the above list.
+
+A consideration could be to identify the sub-commands more directly, so the operation, named should read: `add host` and `remove host`.
+
 ## XSD Definition
 
 ```xml
