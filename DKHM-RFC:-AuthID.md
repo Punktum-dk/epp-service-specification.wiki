@@ -18,6 +18,8 @@ So the extension is aimed at transporting the `authId`(authorisation token) and 
 
 A consideration could be to identify the sub-commands more directly, so the operation, named should read: `add host` and `remove host`.
 
+The rationale for naming the attribute `operation` would be to convey the operation part instead of the actual sub-commands, since an operation might comprise of several subcommands, as the case when doing a nameserver change for a domain name.
+
 ## XSD Definition
 
 ```xml
