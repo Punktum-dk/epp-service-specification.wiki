@@ -14,11 +14,11 @@ The extension is made to `domain:update`, but since `domain:update` supports sev
 
 And the fact that AuthID is only supported for the `change` sub-command, we need to differentiate the target operation to be authorised.
 
-So the extension is aimed at transporting the `authId`(authorisation token) and an indication of the operation, which can be further extended to support more of the operations/sub-commands from the above list.
+The extension is aimed at transporting the `authId`(authorisation token) and an indication of the operation, which can be further extended to support more of the operations/sub-commands from the above list.
 
-A consideration could be to identify the sub-commands more directly, so the operation, named should read: `add host` and `remove host`.
+A consideration could be to identify the sub-commands more directly, so the operation, named could read: `add host` and `remove host`.
 
-The rationale for naming the attribute `operation` would be to convey the operation part instead of the actual sub-commands, since an operation might comprise of several subcommands, as the case when doing a nameserver change for a domain name.
+The rationale for naming the attribute `operation` would be to convey the operation part instead of the actual sub-commands, since an operation might comprise of several subcommands, as the case when doing a nameserver change for a domain name, whereas an autorisation based on the sub-commands, could potentially require more AuthIDs depending on the implementation. 
 
 ## XSD Definition
 
