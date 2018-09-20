@@ -34,7 +34,7 @@ The rationale for naming the attribute `operation` would be to convey the operat
   <complexType name="authId">
     <simpleContent>
       <extension base="token">
-        <attribute name=m"operation" type="dkhm:updateDomainOperation" />
+        <attribute name="operation" type="dkhm:updateDomainOperation" />
       </extension>
     </simpleContent>
   </complexType>
