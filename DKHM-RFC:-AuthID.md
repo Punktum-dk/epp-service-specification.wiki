@@ -27,6 +27,8 @@ The rationale for naming the attribute `operation` would be to convey the operat
   <simpleType name="updateDomainOperation">
     <restriction base="token">
       <enumeration value="change_nameserver" />
+      <enumeration value="set_change_nameserver_authid" />
+      <enumeration value="unset_change_nameserver_authid" />
     </restriction>
   </simpleType>
 
@@ -40,7 +42,7 @@ The rationale for naming the attribute `operation` would be to convey the operat
   </complexType>
 ```
 
-## XML Example
+## XML Example: `update_domain_change_nameserver_with_authid_extension.xml`
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
@@ -68,4 +70,63 @@ The rationale for naming the attribute `operation` would be to convey the operat
   </command>
 </epp>
 ```
+
+## XML Example: `update_domain_set_authid_using_extension.xml`
+
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<epp xmlns="urn:ietf:params:xml:ns:epp-1.0">
+  <command>
+    <update>
+      <domain:update xmlns:domain="urn:ietf:params:xml:ns:domain-1.0">
+        <domain:name>example.com</domain:name>
+        <domain:add>
+          <domain:ns>
+            <domain:hostObj>ns2.example.com</domain:hostObj>
+          </domain:ns>
+        </domain:add>
+        <domain:rem>
+          <domain:ns>
+            <domain:hostObj>ns1.example.com</domain:hostObj>
+          </domain:ns>
+        </domain:rem>
+      </domain:update>
+    </update>
+    <extension>
+      <dkhm:authId xmlns:dkhm="urn:dkhm:params:xml:ns:dkhm-2.6" operation="set_change_nameserver_authid">95fb63c00061cb202bdef5f209f5c3ff</dkhm:authId>
+    </extension>
+    <clTRID>ABC-12345</clTRID>
+  </command>
+</epp>
+```
+
+## XML Example: `update_domain_unset_authid_using_extension.xml`
+
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<epp xmlns="urn:ietf:params:xml:ns:epp-1.0">
+  <command>
+    <update>
+      <domain:update xmlns:domain="urn:ietf:params:xml:ns:domain-1.0">
+        <domain:name>example.com</domain:name>
+        <domain:add>
+          <domain:ns>
+            <domain:hostObj>ns2.example.com</domain:hostObj>
+          </domain:ns>
+        </domain:add>
+        <domain:rem>
+          <domain:ns>
+            <domain:hostObj>ns1.example.com</domain:hostObj>
+          </domain:ns>
+        </domain:rem>
+      </domain:update>
+    </update>
+    <extension>
+      <dkhm:authId xmlns:dkhm="urn:dkhm:params:xml:ns:dkhm-2.6" operation="set_change_nameserver_authid">95fb63c00061cb202bdef5f209f5c3ff</dkhm:authId>
+    </extension>
+    <clTRID>ABC-12345</clTRID>
+  </command>
+</epp>
+```
+
 :exclamation: _Do note that the revision number of the XSD is not official, but is a revision candidate and it might change, depending on the actual implementation._
