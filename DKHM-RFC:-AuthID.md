@@ -20,6 +20,11 @@ A consideration could be to identify the sub-commands more directly, so the oper
 
 The rationale for naming the attribute `operation` would be to convey the operation part instead of the actual sub-commands, since an operation might comprise of several subcommands, as the case when doing a nameserver change for a domain name, whereas an autorisation based on the sub-commands, could potentially require more AuthIDs depending on the implementation. 
 
+It is currently being evaluated to have the nameserver administrator (registrar) setting the AuthID as it is supported for some registries so in addition to the change nameserver authorisation also the setting and unsetting is supported via update domain.
+
+- set will let the requester define an AuthID for the given domain
+- and unset will let the requester invalidate a previously set AuthID for the given domain
+
 ## XSD Definition
 
 ```xml
