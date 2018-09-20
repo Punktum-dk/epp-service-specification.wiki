@@ -42,7 +42,9 @@ The rationale for naming the attribute `operation` would be to convey the operat
   </complexType>
 ```
 
-## XML Example: `update_domain_change_nameserver_with_authid_extension.xml`
+## XML Example: change_nameserver via update domain with authid extension
+
+Ref: `update_domain_change_nameserver_with_authid_extension.xml`
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
@@ -71,7 +73,9 @@ The rationale for naming the attribute `operation` would be to convey the operat
 </epp>
 ```
 
-## XML Example: `update_domain_set_authid_using_extension.xml`
+## XML Example: set authid using update domain using extension
+
+Ref: `update_domain_set_authid_using_extension.xml`
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
@@ -100,7 +104,9 @@ The rationale for naming the attribute `operation` would be to convey the operat
 </epp>
 ```
 
-## XML Example: `update_domain_unset_authid_using_extension.xml`
+## XML Example: unset authid via update domain using extension
+
+Ref: `update_domain_unset_authid_using_extension.xml`
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
