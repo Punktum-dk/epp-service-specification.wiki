@@ -25,7 +25,12 @@ It is currently being evaluated to have the nameserver administrator (registrar)
 - set will let the requester define an AuthID for the given domain
 - and unset will let the requester invalidate a previously set AuthID for the given domain
 
-:warning: Do note that the command structure and rules involving these are not defined at this time and at this stage of the drafting proces
+:warning: Do note that the command structure and rules involving these are not defined at this time and at this stage of the drafting proces.
+
+### Proces diagrams
+
+![proces diagram change nameserver using auth-id proces v1.0](https://github.com/DK-Hostmaster/epp-service-specification/blob/master/images/change_nameserver_using_auth-id_proces-v1.0.png)
+![proces diagram change nameserver using nsa auth-id proces v1.0](https://github.com/DK-Hostmaster/epp-service-specification/blob/master/images/change_nameserver_using_nsa_auth-id_proces-v1.0.png)
 
 ## XSD Definition
 
