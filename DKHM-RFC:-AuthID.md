@@ -48,8 +48,8 @@ Two proces diagrams, drafting the main processes involved have been added to thi
 
 ### Proces diagrams
 
-![proces diagram change nameserver using auth-id proces v1.0](https://github.com/DK-Hostmaster/epp-service-specification/blob/master/images/change_nameserver_using_auth-id_proces-v1.0.png)
-![proces diagram change nameserver using nsa auth-id proces v1.0](https://github.com/DK-Hostmaster/epp-service-specification/blob/master/images/change_nameserver_using_nsa_auth-id_proces-v1.0.png)
+![proces diagram change nameserver using auth-id proces v1.1](https://github.com/DK-Hostmaster/epp-service-specification/blob/master/images/change_nameserver_using_auth-id_proces-v1.1.png)
+![proces diagram change nameserver using NSP auth-id proces v1.1](https://github.com/DK-Hostmaster/epp-service-specification/blob/master/images/change_nameserver_using_nsp_auth-id_proces-v1.1.png)
 
 ## XSD Definition
 
