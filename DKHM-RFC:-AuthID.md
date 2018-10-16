@@ -12,7 +12,7 @@ The extension is made to `domain:update`, but since `domain:update` supports sev
 - add billing contact
 - remove billing contact
 
-And the fact that **AuthID** is only supported for the `change` sub-command, which is solely focused on the operation of changing the registrant (see: [RFC:5731]RFC5731), we need to differentiate the target operation to be authorised.
+And the fact that **AuthID** is only supported for the `change` sub-command, which is solely focused on the operation of changing the registrant (see: [RFC:5731][RFC5731]), we need to differentiate the target operation to be authorised.
 
 The extension is aimed at transporting the `**AuthID**`(authorisation token) and an indication of the operation, which can be further extended to support more of the operations/sub-commands from the above list.
 
@@ -169,3 +169,5 @@ Ref: `update_domain_unset_authid_using_extension.xml`
 ```
 
 :exclamation: _Do note that the revision number of the XSD is not official, but is a revision candidate and it might change, depending on the actual implementation._
+
+RFC5731: https://tools.ietf.org/html/rfc5731
