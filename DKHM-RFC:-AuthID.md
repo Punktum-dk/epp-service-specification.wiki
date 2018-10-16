@@ -161,7 +161,7 @@ Ref: `update_domain_unset_authid_using_extension.xml`
       </domain:update>
     </update>
     <extension>
-      <dkhm:authId xmlns:dkhm="urn:dkhm:params:xml:ns:dkhm-2.6" operation="set_change_nameserver_authid">95fb63c00061cb202bdef5f209f5c3ff</dkhm:authId>
+      <dkhm:authId xmlns:dkhm="urn:dkhm:params:xml:ns:dkhm-2.6" operation="unset_change_nameserver_authid">95fb63c00061cb202bdef5f209f5c3ff</dkhm:authId>
     </extension>
     <clTRID>ABC-12345</clTRID>
   </command>
