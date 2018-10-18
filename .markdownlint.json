@@ -4,7 +4,7 @@
     "html": false,
     "line-length": false,
     "fenced-code-language": false,
-    "no-hard-tabs": false,
+    "no-hard-tabs": true,
     "blanks-around-headings": false,
     "ul-indent": false
 }
