@@ -1,83 +1,209 @@
 # Introduction
 
-This is a draft and proposal for an extension to handle **AuthID** for nameserver changes for the DK Hostmaster EPP service.
+This is a draft and proposal for an extension to handle **AuthID** (authorization token) for name server changes via the DK Hostmaster EPP service.
 
-The extension is made to `domain:update`, but since `domain:update` supports several different operations/sub-commands such as:
+## About this document
+
+We have adopted the term RFC (_Request For Comments_), due to the recognition in the term and concept, so this document is a working document, aiming to serve the purpose of obtaining a common  understanding of the proposed implementation and to foster discussion on the details of the implementation. The final specification will be lifted into the actual implementation and this document will be closed for comments and the document no longer be updated.
+
+### XML and XSD examples
+
+All example XML files are available in the [DK Hostmaster EPP XSD repository](https://github.com/DK-Hostmaster/epp-xsd-files) in the [auth_id branch](https://github.com/DK-Hostmaster/epp-xsd-files/tree/auth_id).
+
+## Description
+
+The extension is made to `domain:update`. The`domain:update` command supports several different operations (interpreted as sub-commands):
 
 - change registrant for domain
-- add nameserver to domain
-- remove nameserver from domain
+- add name server to domain
+- remove name server from domain
 - add admin contact
 - remove admin contact
 - add billing contact
 - remove billing contact
 
-And the fact that **AuthID** is only supported for the `change` sub-command, which is solely focused on the operation of changing the registrant (see: [RFC:5731][RFC5731]), we need to differentiate the target operation to be authorised.
+And as proposed in this RFC
 
-The extension is aimed at transporting the `**AuthID**`(authorisation token) and an indication of the operation, which can be further extended to support more of the operations/sub-commands from the above list.
+- setting of AuthID
+- unsetting of AuthID
 
-A consideration could be to identify the sub-commands more directly, so the operation indicated could read: `add host` and `remove host`.
+**AuthID** (via `AuthInfo` field) is only present in the `change` sub-command (see: [RFC:5731 Section 3.2.5](https://tools.ietf.org/html/rfc5731#page-25)). It is however not possible to indicate what sub-command the **AuthID** is designated and due to the privilege and functionality mapping between operations and sub-commands.
 
-The rationale for naming the attribute `operation` would be to convey the operation part instead of the actual sub-commands, since an operation might comprise of several subcommands, as the case when doing a nameserver change for a domain name, whereas an autorisation based on the sub-commands, could potentially require more **AuthID**s depending on the implementation.
+Currently the **AuthID** is aimed only supporting the changes of name servers operation (`add host` and `remove host`) for a given domain, but since a general interface for e generic command as `update domain` it is important to make the protocol usage pattern extensible so possible future adoption in the use of **AuthID** can be implemented without breaking backwards compatibility to the extent possible.
 
-It is currently being evaluated to have the nameserver administrator (registrar) setting the **AuthID** as it is supported for some registries so in addition to the change nameserver authorisation also the setting and unsetting is supported via update domain.
+### Setting and Unsetting the AuthID
+
+Setting the **AuthID** is as described above also expected to be handled by the `update domain` command, since this is the sole command working on the domain object in general.
+
+Setting the **AuthID** via EPP is expected to be accomplished using the following example:
+
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<epp xmlns="urn:ietf:params:xml:ns:epp-1.0">
+  <command>
+    <update>
+      <domain:update xmlns:domain="urn:ietf:params:xml:ns:domain-1.0">
+        <domain:name>example.com</domain:name>
+        <domain:chg>
+          <domain:authInfo>
+            <domain:pw>95fb63c00061cb202bdef5f209f5c3ff</domain:pw>
+          </domain:authInfo>
+        </domain:chg>
+      </domain:update>
+    </update>
+    <clTRID>ABC-12345</clTRID>
+  </command>
+</epp>
+```
+
+Ref: `update_domain_set_authid.xml`
+
+1 This implementation can be contained to the standard EPP specification
+1 The operation is not particularly explicit about what it does
+
+The **AuthID** is proposed to have a lifespan of 30 days.
+
+:warning: Do note that the lifespan is not settled at this time and at this stage of the drafting process and might change
+
+The requestor (_setter_) of a an **AuthID** might however have an interest in ending the life of a **AuthID** prematurely.
+
+Two proposals are in place for how this could be implemented.
+
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<epp xmlns="urn:ietf:params:xml:ns:epp-1.0">
+  <command>
+    <update>
+      <domain:update xmlns:domain="urn:ietf:params:xml:ns:domain-1.0">
+        <domain:name>example.com</domain:name>
+        <domain:chg>
+          <domain:authInfo>
+            <domain:pw>95fb63c00061cb202bdef5f209f5c3ff</domain:pw>
+          </domain:authInfo>
+        </domain:chg>
+      </domain:update>
+    </update>
+    <clTRID>ABC-12345</clTRID>
+  </command>
+</epp>
+```
+
+Ref: `update_domain_unset_authid.xml`
+
+The command simply unsets (_removes_) an **AuthID** if it exists and sets it if not already set.
+
+1 This implementation can be contained to the standard EPP specification
+1 The operation is not particularly explicit about what it does
+
+An alternative could be to use the extension.
+
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<epp xmlns="urn:ietf:params:xml:ns:epp-1.0">
+  <command>
+    <update>
+      <domain:update xmlns:domain="urn:ietf:params:xml:ns:domain-1.0">
+        <domain:name>example.com</domain:name>
+      </domain:update>
+    </update>
+    <extension>
+      <dkhm:authId xmlns:dkhm="urn:dkhm:params:xml:ns:dkhm-2.6" operation="unset">95fb63c00061cb202bdef5f209f5c3ff</dkhm:authId>
+    </extension>
+    <clTRID>ABC-12345</clTRID>
+  </command>
+</epp>
+```
+
+Ref: `update_domain_unset_authid_using_extension.xml`
+
+:exclamation: _Do note that the revision number of the XSD is not official, but is a revision candidate and it might change, depending on the actual implementation._
+
+1 This implementation requires an extension and is not within the standard EPP specification
+1 The operation is very explicit about what it does
+
+This leads to that the setting of the **AuthID** if aiming for expressiveness and explicitness could read as follows offering a alternative to the example mentioned first in this document.
+
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<epp xmlns="urn:ietf:params:xml:ns:epp-1.0">
+  <command>
+    <update>
+      <domain:update xmlns:domain="urn:ietf:params:xml:ns:domain-1.0">
+        <domain:name>example.com</domain:name>
+      </domain:update>
+    </update>
+    <extension>
+      <dkhm:authId xmlns:dkhm="urn:dkhm:params:xml:ns:dkhm-2.6" operation="set">95fb63c00061cb202bdef5f209f5c3ff</dkhm:authId>
+    </extension>
+    <clTRID>ABC-12345</clTRID>
+  </command>
+</epp>
+```
+
+Ref: `update_domain_set_authid_using_extension.xml`
+
+:exclamation: _Do note that the revision number of the XSD is not official, but is a revision candidate and it might change, depending on the actual implementation._
+
+Generally the two operations will support the following use-cases:
 
 - `set` will let the requester define an **AuthID** for the given domain
 - and `unset` will let the requester invalidate a previously set **AuthID** for the given domain
 
-Currently a number of use-cases has been identified
+### Requesting a Name Server Change using AuthID
 
-1. request nameserver change based on a _pull_ operation, where the initiator is the new and _receiving_ nameserver and hence it _pulls_ from the existing nameserver
-1. request nameserver change based on a _push_ operation, where the initiator is the existing and _sending_ nameserver is _pushing_ to the new and _receiving_ nameserver
+For the actual use of the **AuthID**, the following use-cases have been identified:
 
-All requests of course has to go via the registry and the existing infrastructure in place to support these operations and the communication and facilitation between parties.
+Request name server change based on an operation, where the initiator is the registrant, The registrant obtains the **AuthID** from the registry (can be obtained from the existing NSP) and requests the operation from the new and _receiving_ name server and hence it _pulls_ from the existing name server,
 
-Some of the other requirements, which are being taken into consideration are:
-
-- a need to block for receiving nameserver change requests, whether this is already supported in the proces, since the registry does requires for active nameservice on both use-cases, o the existing and new nameservers will both be in a situation, where they will be responding correctly to DNS queries. So in order to apply this _blocking_ facility the suggestion is to not responding positively to these requests, since this should should short-circuit the proces on the reqistry side. (if this is not the case in all scenarios, this is considered an issue to be addressed)
-
-- lifetime for the **AuthID** token, is currently suggested to be 30 days, after which the **AuthID** token is deleted on the registry side and can not be validated
-
-Two proces diagrams, drafting the main processes involved have been added to this document.
-
-- The first proces describes the scenario where the existing nameserver provider (NSP), Sets the **AuthID**, the registrant initiates the nameserver change request to the new nameserver provider (_push_).
-
-- The second proces describes the scenario where the new nameserver provider (NSP), requests on behalf of the registrant, initiating the nameserver change request (_pull_)
-
-:warning: Do note that the command structure and rules involving these are not defined at this time and at this stage of the drafting proces.
-
-### Proces diagrams
-
-![proces diagram change nameserver using auth-id proces v1.1](https://github.com/DK-Hostmaster/epp-service-specification/blob/master/images/change_nameserver_using_auth-id_proces-v1.1.png)
-![proces diagram change nameserver using NSP auth-id proces v1.1](https://github.com/DK-Hostmaster/epp-service-specification/blob/master/images/change_nameserver_using_nsp_auth-id_proces-v1.1.png)
+![process diagram change name server using auth-id process v1.2](https://github.com/DK-Hostmaster/epp-service-specification/blob/master/images/change_name_server_using_auth-id_process-v1.2.png)
 
 :point_right: In most browsers it is possible to open the image in another tab to see an enlarged version.
 
-## XSD Definition
+Request name server change based on a _push_ operation, where the initiator is the existing and _sending_ name server. The NSP obtains the **AuthID** from the registry (can be obtained from the new NSP) and is _pushing_ to the new and _receiving_ name server.
+
+![process diagram change name server using NSP auth-id process v1.2](https://github.com/DK-Hostmaster/epp-service-specification/blob/master/images/change_name_server_using_nsp_auth-id_process-v1.2.png)
+
+:point_right: In most browsers it is possible to open the image in another tab to see an enlarged version.
+
+All actual change of name servers has to go via the registry and the existing infrastructure in place to support these operations and the communication and facilitation between relevant parties.
+
+The request for completing the change of name server via EPP (GUI availability via self-service platforms would of course have to support transporting the same parameters).
 
 ```xml
-  <!-- custom: updateDomainOperation enumeration -->
-  <simpleType name="updateDomainOperation">
-    <restriction base="token">
-      <enumeration value="change_nameserver" />
-      <enumeration value="set_change_nameserver_authid" />
-      <enumeration value="unset_change_nameserver_authid" />
-    </restriction>
-  </simpleType>
-
-  <!-- custom: authId  -->
-  <complexType name="authId">
-    <simpleContent>
-      <extension base="token">
-        <attribute name="operation" type="dkhm:updateDomainOperation" />
-      </extension>
-    </simpleContent>
-  </complexType>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<epp xmlns="urn:ietf:params:xml:ns:epp-1.0">
+  <command>
+    <update>
+      <domain:update xmlns:domain="urn:ietf:params:xml:ns:domain-1.0">
+        <domain:name>example.com</domain:name>
+        <domain:add>
+          <domain:ns>
+            <domain:hostObj>ns2.example.com</domain:hostObj>
+          </domain:ns>
+        </domain:add>
+        <domain:rem>
+          <domain:ns>
+            <domain:hostObj>ns1.example.com</domain:hostObj>
+          </domain:ns>
+        </domain:rem>
+        <domain:chg>
+          <domain:authInfo>
+            <domain:pw>95fb63c00061cb202bdef5f209f5c3ff</domain:pw>
+          </domain:authInfo>
+        </domain:chg>
+      </domain:update>
+    </update>
+    <clTRID>ABC-12345</clTRID>
+  </command>
+</epp>
 ```
 
-## XML Example: change_nameserver via update domain with **AuthID** extension
+Ref: `update_domain_change_name server_with_authid.xml`
 
-Ref: `update_domain_change_nameserver_with_authid_extension.xml`
+1 This implementation can be contained to the standard EPP specification
+1 This implementation set a requirement for a constraint for a single operation per request, in order to handle the **AuthID** correctly in the AAA layer of the EPP Service application (See: References).
+
+The alternative for the above implementation based on the above example would look as follows:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
@@ -99,55 +225,46 @@ Ref: `update_domain_change_nameserver_with_authid_extension.xml`
       </domain:update>
     </update>
     <extension>
-      <dkhm:authId xmlns:dkhm="urn:dkhm:params:xml:ns:dkhm-2.6" operation="change_nameserver">95fb63c00061cb202bdef5f209f5c3ff</dkhm:authId>
+      <dkhm:authId xmlns:dkhm="urn:dkhm:params:xml:ns:dkhm-2.6">95fb63c00061cb202bdef5f209f5c3ff</dkhm:authId>
     </extension>
     <clTRID>ABC-12345</clTRID>
   </command>
 </epp>
 ```
 
-## XML Example: set **AuthID** using update domain using extension
-
-Ref: `update_domain_set_authid_using_extension.xml`
-
-```xml
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<epp xmlns="urn:ietf:params:xml:ns:epp-1.0">
-  <command>
-    <update>
-      <domain:update xmlns:domain="urn:ietf:params:xml:ns:domain-1.0">
-        <domain:name>example.com</domain:name>
-      </domain:update>
-    </update>
-    <extension>
-      <dkhm:authId xmlns:dkhm="urn:dkhm:params:xml:ns:dkhm-2.6" operation="set_change_nameserver_authid">95fb63c00061cb202bdef5f209f5c3ff</dkhm:authId>
-    </extension>
-    <clTRID>ABC-12345</clTRID>
-  </command>
-</epp>
-```
-
-## XML Example: unset **AuthID** via update domain using extension
-
-Ref: `update_domain_unset_authid_using_extension.xml`
-
-```xml
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<epp xmlns="urn:ietf:params:xml:ns:epp-1.0">
-  <command>
-    <update>
-      <domain:update xmlns:domain="urn:ietf:params:xml:ns:domain-1.0">
-        <domain:name>example.com</domain:name>
-      </domain:update>
-    </update>
-    <extension>
-      <dkhm:authId xmlns:dkhm="urn:dkhm:params:xml:ns:dkhm-2.6" operation="unset_change_nameserver_authid">95fb63c00061cb202bdef5f209f5c3ff</dkhm:authId>
-    </extension>
-    <clTRID>ABC-12345</clTRID>
-  </command>
-</epp>
-```
+Ref: `update_domain_change_name server_with_authid.xml`
 
 :exclamation: _Do note that the revision number of the XSD is not official, but is a revision candidate and it might change, depending on the actual implementation._
 
-RFC5731: https://tools.ietf.org/html/rfc5731
+1 This implementation requires an extension and is not within the standard EPP specification
+1 This implementation set a requirement for a constraint for a single operation per request, in order to handle the **AuthID** correctly in the AAA layer of the EPP Service application (See: References).
+
+## XSD Definition
+
+This XSD definition is for the proposed extension `dkhm:authId`, only utilized for the proposed implementation based on a local extension.
+
+```xml
+  <!-- custom: updateDomainOperation enumeration -->
+  <simpleType name="updateDomainOperation">
+    <restriction base="token">
+      <enumeration value="set" />
+      <enumeration value="unset" />
+    </restriction>
+  </simpleType>
+
+  <!-- custom: authId  -->
+  <complexType name="authId">
+    <simpleContent>
+      <extension base="token">
+        <attribute name="operation" type="dkhm:updateDomainOperation" />
+      </extension>
+    </simpleContent>
+  </complexType>
+```
+
+## References
+
+- [DK Hostmaster EPP Service Specification](https://github.com/DK-Hostmaster/epp-service-specification)
+- [DK Hostmaster EPP Service XSD Repository](https://github.com/DK-Hostmaster/epp-xsd-files)
+- [RFC:5731: Extensible Provisioning Protocol (EPP) Domain Name Mapping](https://tools.ietf.org/html/rfc5731)
+- [Wikipedia: AAA](https://en.wikipedia.org/wiki/AAA_(computer_security))
