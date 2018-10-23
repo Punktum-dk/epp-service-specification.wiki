@@ -202,7 +202,7 @@ The request for completing the change of name server via EPP (GUI availability v
 </epp>
 ```
 
-Ref: `update_domain_change_name server_with_authid.xml`
+Ref: `update_domain_change_name_server_with_authid.xml`
 
 1 This implementation can be contained to the standard EPP specification
 1 This implementation set a requirement for a constraint for a single operation per request, in order to handle the **AuthID** correctly in the AAA layer of the EPP Service application (See: References).
@@ -236,7 +236,7 @@ The alternative for the above implementation based on the above example would lo
 </epp>
 ```
 
-Ref: `update_domain_change_name server_with_authid.xml`
+Ref: `update_domain_change_name_server_with_authid_extension.xml`
 
 :exclamation: _Do note that the revision number of the XSD is not official, but is a revision candidate and it might change, depending on the actual implementation._
 
