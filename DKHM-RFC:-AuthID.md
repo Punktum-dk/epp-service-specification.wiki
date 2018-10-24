@@ -222,13 +222,13 @@ For the actual use of the **AuthID**, the following use-cases have been identifi
 
 Request name server change based on an operation, where the initiator is the registrant, The registrant obtains the **AuthID** from the registry (can be obtained from the existing NSP) and requests the operation from the new and _receiving_ name server and hence it _pulls_ from the existing name server,
 
-![process diagram change name server using auth-id process v1.2](https://github.com/DK-Hostmaster/epp-service-specification/blob/master/images/change_name_server_using_auth-id_process-v1.2.png)
+![process diagram change name server using auth-id process v1.3](https://github.com/DK-Hostmaster/epp-service-specification/blob/master/images/change_name_server_using_auth-id_process-v1.3.png)
 
 :point_right: In most browsers it is possible to open the image in another tab to see an enlarged version.
 
 Request name server change based on a _push_ operation, where the initiator is the existing and _sending_ name server. The NSP obtains the **AuthID** from the registry (can be obtained from the new NSP) and is _pushing_ to the new and _receiving_ name server.
 
-![process diagram change name server using NSP auth-id process v1.2](https://github.com/DK-Hostmaster/epp-service-specification/blob/master/images/change_name_server_using_nsp_auth-id_process-v1.2.png)
+![process diagram change name server using NSP auth-id process v1.3](https://github.com/DK-Hostmaster/epp-service-specification/blob/master/images/change_name_server_using_nsp_auth-id_process-v1.3.png)
 
 :point_right: In most browsers it is possible to open the image in another tab to see an enlarged version.
 
