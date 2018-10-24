@@ -346,30 +346,30 @@ Internal name server change is between two name server administrators, which can
 
 ### Change of Name Server, push (external)
 
-| Scenario      | AuthID requested by recipient | AuthID provided | Outcome |
-|:------------- |:-------------:|:-----:| |
-| Existing NSP initiates change of name server | X | X | Change successful |
-| Existing NSP initiates change of name server | X |   | Error |
-| Existing NSP initiates change of name server |   | X | Request to proxy/admin for change of name server |
-| Existing NSP initiates change of name server |   |   | Request to proxy/admin for change of name server |
+| Scenario                                     | AuthID requested by recipient | AuthID provided | Outcome                                          |
+| :------------------------------------------- | :---------------------------: | :-------------: | ------------------------------------------------ |
+| Existing NSP initiates change of name server | X                             | X               | Change successful                                |
+| Existing NSP initiates change of name server | X                             |                 | Error                                            |
+| Existing NSP initiates change of name server |                               | X               | Request to proxy/admin for change of name server |
+| Existing NSP initiates change of name server |                               |                 | Request to proxy/admin for change of name server |
 
 ### Change of Name Server, pull (external)
 
-| Scenario      | AuthID requested by recipient | AuthID provided | Outcome | Note |
-|:------------- |:-------------:|:-----:| | |
-| New NSP initiates change of name server | X | X | Request to proxy/admin for change of name server |
-| New NSP initiates change of name server | X |   | Error |
-| New NSP initiates change of name server |   | X | Request to proxy/admin for change of name server |
-| New NSP initiates change of name server |   |   | Request to proxy/admin for change of name server |
+| Scenario                                     | AuthID requested by recipient | AuthID provided | Outcome                                          |
+| :------------------------------------------- | :---------------------------: | :-------------: | ------------------------------------------------ |
+| New NSP initiates change of name server      | X                             | X               | Request to proxy/admin for change of name server |
+| New NSP initiates change of name server      | X                             |                 | Change successful                                |
+| New NSP initiates change of name server      |                               | X               | Request to proxy/admin for change of name server |
+| New NSP initiates change of name server      |                               |                 | Request to proxy/admin for change of name server |
 
 ### Change of Name Server, push (internal)
 
-| Scenario      | AuthID requested by recipient | AuthID provided | Outcome | Note |
-|:------------- |:-------------:|:-----:| | |
-| Existing NSP initiates change of name server | X | X | Change successful |
-| Existing NSP initiates change of name server | X |   | Error |
-| Existing NSP initiates change of name server |   | X | Change successful |
-| Existing NSP initiates change of name server |   |   | Change successful |
+| Scenario                                     | AuthID requested by recipient | AuthID provided | Outcome                                          |
+| :------------------------------------------- | :---------------------------: | :-------------: | ------------------------------------------------ |
+| Existing NSP initiates change of name server | X                             | X               | Change successful                                |
+| Existing NSP initiates change of name server | X                             |                 | Change successful                                |
+| Existing NSP initiates change of name server |                               | X               | Change successful                                |
+| Existing NSP initiates change of name server |                               |                 | Change successful                                |
 
 ## References
 
