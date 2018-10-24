@@ -329,6 +329,48 @@ This XSD definition is for the proposed extension `dkhm:authId`, only utilized f
   </complexType>
 ```
 
+## Scenario Matrix
+
+These matrixes aims to describe the outcome of different scenarios based on the relevant parameters.
+
+Do no note the matrix does not take the following scenarios into account.
+
+- DNS server does not respond to relevant DNS query
+- Domain and name server state
+
+Since this are evaluated at run time.
+
+External name server change is between two different name server administrators, which cannot be resolved to have any relation in the registry.
+
+Internal name server change is between two name server administrators, which can be resolved to have relation in the registry.
+
+### Change of Name Server, push (external)
+
+| Scenario      | AuthID requested by recipient | AuthID provided | Outcome |
+|:------------- |:-------------:|:-----:| |
+| Existing NSP initiates change of name server | X | X | Change successful |
+| Existing NSP initiates change of name server | X |   | Error |
+| Existing NSP initiates change of name server |   | X | Request to proxy/admin for change of name server |
+| Existing NSP initiates change of name server |   |   | Request to proxy/admin for change of name server |
+
+### Change of Name Server, pull (external)
+
+| Scenario      | AuthID requested by recipient | AuthID provided | Outcome | Note |
+|:------------- |:-------------:|:-----:| | |
+| New NSP initiates change of name server | X | X | Request to proxy/admin for change of name server |
+| New NSP initiates change of name server | X |   | Error |
+| New NSP initiates change of name server |   | X | Request to proxy/admin for change of name server |
+| New NSP initiates change of name server |   |   | Request to proxy/admin for change of name server |
+
+### Change of Name Server, push (internal)
+
+| Scenario      | AuthID requested by recipient | AuthID provided | Outcome | Note |
+|:------------- |:-------------:|:-----:| | |
+| Existing NSP initiates change of name server | X | X | Change successful |
+| Existing NSP initiates change of name server | X |   | Error |
+| Existing NSP initiates change of name server |   | X | Change successful |
+| Existing NSP initiates change of name server |   |   | Change successful |
+
 ## References
 
 - [DK Hostmaster EPP Service Specification](https://github.com/DK-Hostmaster/epp-service-specification)
