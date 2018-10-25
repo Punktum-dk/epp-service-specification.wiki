@@ -340,9 +340,9 @@ Do no note the matrix does not take the following scenarios into account.
 
 Since this are evaluated at run time.
 
-External name server change is between two different name server administrators, which cannot be resolved to have any relation in the registry.
+External name server change is between two different name server administrators, which cannot be resolved to have any relation of belonging to the same registrar group in the registry.
 
-Internal name server change is between two name server administrators, which can be resolved to have relation in the registry.
+Internal name server change is between two name server administrators, which can be resolved to have a relation of belonging to the same registrar group in the registry.
 
 ### Change of Name Server, push (external)
 
