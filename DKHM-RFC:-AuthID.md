@@ -353,12 +353,19 @@ Internal name server change is between two name server administrators, which can
 | Existing NSP initiates change of name server |                               | X               | Request to proxy/admin for change of name server |
 | Existing NSP initiates change of name server |                               |                 | Request to proxy/admin for change of name server |
 
+| Scenario                                     | AuthID requested by recipient | AuthID provided | Outcome                                          |
+| :------------------------------------------- | :---------------------------: | :-------------: | ------------------------------------------------ |
+| Admin/proxy initiates change of name server  | X                             | X               | Change successful                                |
+| Admin/proxy initiates change of name server  | X                             |                 | Error                                            |
+| Admin/proxy initiates change of name server  |                               | X               | Change successful                                |
+| Admin/proxy initiates change of name server  |                               |                 | Change successful                                |
+
 ### Change of Name Server, pull (external)
 
 | Scenario                                     | AuthID requested by recipient | AuthID provided | Outcome                                          |
 | :------------------------------------------- | :---------------------------: | :-------------: | ------------------------------------------------ |
 | New NSP initiates change of name server      | X                             | X               | Request to proxy/admin for change of name server |
-| New NSP initiates change of name server      | X                             |                 | Change successful                                |
+| New NSP initiates change of name server      | X                             |                 | Error                                            |
 | New NSP initiates change of name server      |                               | X               | Request to proxy/admin for change of name server |
 | New NSP initiates change of name server      |                               |                 | Request to proxy/admin for change of name server |
 
@@ -367,7 +374,7 @@ Internal name server change is between two name server administrators, which can
 | Scenario                                     | AuthID requested by recipient | AuthID provided | Outcome                                          |
 | :------------------------------------------- | :---------------------------: | :-------------: | ------------------------------------------------ |
 | Existing NSP initiates change of name server | X                             | X               | Change successful                                |
-| Existing NSP initiates change of name server | X                             |                 | Change successful                                |
+| Existing NSP initiates change of name server | X                             |                 | Error                                            |
 | Existing NSP initiates change of name server |                               | X               | Change successful                                |
 | Existing NSP initiates change of name server |                               |                 | Change successful                                |
 
