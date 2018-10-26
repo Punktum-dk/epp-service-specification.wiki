@@ -4,7 +4,7 @@ This is a draft and proposal for an extension to handle **AuthID** (authorizatio
 
 ## About this document
 
-We have adopted the term RFC (_Request For Comments_), due to the recognition in the term and concept, so this document is a working document, aiming to serve the purpose of obtaining a common  understanding of the proposed implementation and to foster discussion on the details of the implementation. The final specification will be lifted into the actual implementation and this document will be closed for comments and the document no longer be updated.
+We have adopted the term RFC (_Request For Comments_), due to the recognition in the term and concept, so this document is a working document, aiming to serve the purpose of obtaining a common understanding of the proposed implementation and to foster discussion on the details of the implementation. The final specification will be lifted into the [DK Hostmaster EPP Service Specification](https://github.com/DK-Hostmaster/epp-service-specification) implementation and this document will be closed for comments and the document no longer be updated.
 
 ### XML and XSD examples
 
@@ -80,7 +80,7 @@ Two proposals are in place for how this could be implemented.
         <domain:name>example.com</domain:name>
         <domain:chg>
           <domain:authInfo>
-            <domain:pw>95fb63c00061cb202bdef5f209f5c3ff</domain:pw>
+            <domain:pw></domain:pw>
           </domain:authInfo>
         </domain:chg>
       </domain:update>
@@ -90,7 +90,7 @@ Two proposals are in place for how this could be implemented.
 </epp>
 ```
 
-Ref: `update_domain_unset_authid.xml`
+Ref: `update_domain_set_authid.xml`
 
 The command simply unsets (_removes_) an **AuthID** if it exists and sets it if not already set.
 
