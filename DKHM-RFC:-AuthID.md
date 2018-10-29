@@ -159,7 +159,7 @@ And the `domain info` response if a **AuthID** is present.
         <domain:exDate>2005-04-03T22:00:00.0Z</domain:exDate>
         <domain:trDate>2000-04-08T09:00:00.0Z</domain:trDate>
         <domain:authInfo>
-          <domain:pw>95fb63c00061cb202bdef5f209f5c3ff</domain:pw>
+          <domain:pw>DKHM1-DK-098f6bcd4621d373cade4e832627b4f6</domain:pw>
         </domain:authInfo>
       </domain:infData>
     </resData>
@@ -217,7 +217,7 @@ The request for completing the change of name server via EPP (GUI availability v
         </domain:rem>
         <domain:chg>
           <domain:authInfo>
-            <domain:pw>95fb63c00061cb202bdef5f209f5c3ff</domain:pw>
+            <domain:pw>DKHM1-DK-098f6bcd4621d373cade4e832627b4f6</domain:pw>
           </domain:authInfo>
         </domain:chg>
       </domain:update>
