@@ -60,7 +60,7 @@ Setting the **AuthID** via EPP is expected to be accomplished using the followin
 </epp>
 ```
 
-Ref: `[update_domain_set_authid.xml](https://github.com/DK-Hostmaster/epp-xsd-files/blob/auth_id/xml/update_domain_set_authid.xml)`
+Ref: [`update_domain_set_authid.xml`](https://github.com/DK-Hostmaster/epp-xsd-files/blob/auth_id/xml/update_domain_set_authid.xml)
 
 1 This implementation can be contained to the standard EPP specification
 1 The operation is not particularly explicit about what it does
@@ -90,7 +90,7 @@ Here an an example outlining the suggestion for implementation of usage pattern,
 </epp>
 ```
 
-Ref: `[update_domain_unset_authid.xml](https://github.com/DK-Hostmaster/epp-xsd-files/blob/auth_id/xml/update_domain_unset_authid.xml)`
+Ref: [`update_domain_unset_authid.xml`](https://github.com/DK-Hostmaster/epp-xsd-files/blob/auth_id/xml/update_domain_unset_authid.xml)
 
 The command simply unsets (_removes/clears_) an **AuthID** if it exists.
 
@@ -126,7 +126,7 @@ The **AuthID**, if set will be reflected in the response to the request, togethe
 </epp>
 ```
 
-Ref: `[info_domain.xml](https://github.com/DK-Hostmaster/epp-xsd-files/blob/auth_id/xml/info_domain.xml)`
+Ref: [`info_domain.xml`](https://github.com/DK-Hostmaster/epp-xsd-files/blob/auth_id/xml/info_domain.xml)
 
 And the `domain info` response if a **AuthID** is present.
 
@@ -174,7 +174,7 @@ And the `domain info` response if a **AuthID** is present.
 </epp>
 ```
 
-Ref: `[info_domain_response_with_authid_extension.xml](https://github.com/DK-Hostmaster/epp-xsd-files/blob/auth_id/xml/info_domain_response_with_authid_extension.xml)`
+Ref: [`info_domain_response_with_authid_extension.xml`](https://github.com/DK-Hostmaster/epp-xsd-files/blob/auth_id/xml/info_domain_response_with_authid_extension.xml)
 
 The response is extended with the `dkhm:authId` extensions, communicating the expiration data of the current **AuthID** for the domain. Please see the XSD definition below.
 
@@ -227,7 +227,7 @@ The request for completing the change of name server via EPP (GUI availability v
 </epp>
 ```
 
-Ref: `[update_domain_change_name_server_with_authid.xml](https://github.com/DK-Hostmaster/epp-xsd-files/blob/auth_id/xml/update_domain_change_name_server_with_authid.xml)`
+Ref: [`update_domain_change_name_server_with_authid.xml`](https://github.com/DK-Hostmaster/epp-xsd-files/blob/auth_id/xml/update_domain_change_name_server_with_authid.xml)
 
 1 This implementation can be contained to the standard EPP specification
 1 This implementation set a requirement for a constraint for a single operation per request, in order to handle the **AuthID** correctly in the AAA layer of the EPP Service application (See: References).
@@ -243,7 +243,7 @@ This XSD definition is for the proposed extension `dkhm:authId`, only utilized f
   </simpleType>
 ```
 
-Ref: `[dkhm-2.6.xsd](https://github.com/DK-Hostmaster/epp-xsd-files/blob/master/dkhm-2.6.xsd)`
+Ref: [`dkhm-2.6.xsd`](https://github.com/DK-Hostmaster/epp-xsd-files/blob/master/dkhm-2.6.xsd)
 
 ## Scenario Matrix
 
