@@ -97,7 +97,7 @@ The command simply unsets (_removes_) an **AuthID** if it exists and sets it if 
 1 This implementation can be contained to the standard EPP specification
 1 The operation is not particularly explicit about what it does
 
-![diagram unset auth-id process v1.0](https://github.com/DK-Hostmaster/epp-service-specification/blob/master/images/set_auth-id_proces-1.0.png)
+![diagram unset auth-id process v1.0](https://github.com/DK-Hostmaster/epp-service-specification/blob/master/images/unset_auth-id_proces-1.0.png)
 
 An alternative could be to use the extension.
 
