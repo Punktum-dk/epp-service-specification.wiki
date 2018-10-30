@@ -2,7 +2,7 @@
 
 This is a draft and proposal for an extension to handle **AuthID** (authorization token) for name server changes via the DK Hostmaster EPP service.
 
-- The goal is to make the **AuthID** mandatory for use in change name server operations, currently we have one exemption to this, please see the scenarios below
+- The goal is to make the **AuthID** mandatory for use in change name server operations, currently we have exemptions to this, where token is not provided, please see the scenarios below
 - The supported lifetime for an **AuthID** is currently defined to be 14 days
 - An active **AuthID** terminates if the registrant is changed or when a name server change is executed successfully.
 - No email notifications will be sent out when these change of name server operations are executed
@@ -266,26 +266,36 @@ External name server change is between two different name server administrators,
 
 Internal name server change is between two name server administrators, which can be resolved to have a relation of belonging to the same registrar group in the registry.
 
+### AuthID Access
+
+| Operation            | Existing NSP | Registrant and Admin/Proxy | New NSP |
+| :------------------- | :----------: | :------------------------: | :-----: |
+| Can set **AuthID**   | X            | X                          |         |
+| Can unset **AuthID** | X            |                            |         |
+| Can view **AuthID**  | X            | X                          | X (1)   |
+
+1) Can see if Registrant or Admin/Proxy has accepted request for change of name server or initiated request for change of name server
+
 ### Change of Name Server, push (external)
+
+| Scenario                                     | AuthID provided | Outcome                                          |
+| :------------------------------------------- | :-------------: | ------------------------------------------------ |
+| Existing NSP initiates change of name server | X               | Request to proxy/admin for change of name server |
+| Existing NSP initiates change of name server |                 | Request to proxy/admin for change of name server |
+
+| Scenario                                     | AuthID provided | Outcome                                      |
+| :------------------------------------------- | :-------------: | -------------------------------------------- |
+| Admin/proxy initiates change of name server  | X               | Request to new NSP for change of name server |
+| Admin/proxy initiates change of name server  |                 | Request to new NSP for change of name server |
+
+### Change of Name Server, push (internal)
 
 | Scenario                                     | AuthID provided | Outcome           |
 | :------------------------------------------- | :-------------: | ----------------- |
 | Existing NSP initiates change of name server | X               | Change successful |
 | Existing NSP initiates change of name server |                 | Error             |
 
-| Scenario                                     | AuthID provided | Outcome           |
-| :------------------------------------------- | :-------------: | ----------------- |
-| Admin/proxy initiates change of name server  | X               | Change successful |
-| Admin/proxy initiates change of name server  |                 | Error             |
-
-### Change of Name Server, pull (external)
-
-| Scenario                                     | AuthID provided | Outcome                                          |
-| :------------------------------------------- | :-------------: | ------------------------------------------------ |
-| New NSP initiates change of name server      | X               | Change successful                                |
-| New NSP initiates change of name server      |                 | Request to proxy/admin for change of name server |
-
-### Change of Name Server, push (internal)
+### Change of Name Server, pull (internal)
 
 | Scenario                                     | AuthID provided | Outcome           |
 | :------------------------------------------- | :-------------: | ----------------- |
