@@ -2,7 +2,13 @@
 
 This is a draft and proposal for an extension to handle **AuthID** (authorization token) for name server changes via the DK Hostmaster EPP service.
 
-The goal is to make the **AuthID** mandatory for use in change name server operations, for a certain amount of time, a grace-period supporting change name server requests, both with and without **AuthID** will be supported.
+- The goal is to make the **AuthID** mandatory for use in change name server operations, currently we have one exemption to this, please see the scenarios below
+- The supported lifetime for an **AuthID** is currently defined to be 14 days
+- An active **AuthID** terminates if the registrant is changed or when a name server change is executed successfully.
+- No email notifications will be sent out when these change of name server operations are executed
+- **AuthID** can be retrieved via the following portals: EPP, Registrar-portal and Self-service, by the registrant, admin/proxy or current name service provider
+- Change of name server operations can be initiated from the following portals: EPP, Registrar-portal and Self-service
+- Anonymous change of name servers and internal change of name servers via email will both be decommissioned
 
 ## About this document
 
@@ -262,29 +268,29 @@ Internal name server change is between two name server administrators, which can
 
 ### Change of Name Server, push (external)
 
-| Scenario                                     | AuthID provided | Outcome                                          |
-| :------------------------------------------- | :-------------: | ------------------------------------------------ |
-| Existing NSP initiates change of name server | X               | Change successful                                |
-| Existing NSP initiates change of name server |                 | Error                                            |
+| Scenario                                     | AuthID provided | Outcome           |
+| :------------------------------------------- | :-------------: | ----------------- |
+| Existing NSP initiates change of name server | X               | Change successful |
+| Existing NSP initiates change of name server |                 | Error             |
 
-| Scenario                                     | AuthID provided | Outcome                                          |
-| :------------------------------------------- | :-------------: | ------------------------------------------------ |
-| Admin/proxy initiates change of name server  | X               | Change successful                                |
-| Admin/proxy initiates change of name server  |                 | Error                                            |
+| Scenario                                     | AuthID provided | Outcome           |
+| :------------------------------------------- | :-------------: | ----------------- |
+| Admin/proxy initiates change of name server  | X               | Change successful |
+| Admin/proxy initiates change of name server  |                 | Error             |
 
 ### Change of Name Server, pull (external)
 
 | Scenario                                     | AuthID provided | Outcome                                          |
 | :------------------------------------------- | :-------------: | ------------------------------------------------ |
-| New NSP initiates change of name server      | X               | Request to proxy/admin for change of name server |
-| New NSP initiates change of name server      |                 | Error                                            |
+| New NSP initiates change of name server      | X               | Change successful                                |
+| New NSP initiates change of name server      |                 | Request to proxy/admin for change of name server |
 
 ### Change of Name Server, push (internal)
 
-| Scenario                                     | AuthID provided | Outcome                                          |
-| :------------------------------------------- | :-------------: | ------------------------------------------------ |
-| Existing NSP initiates change of name server | X               | Change successful                                |
-| Existing NSP initiates change of name server |                 | Error                                            |
+| Scenario                                     | AuthID provided | Outcome           |
+| :------------------------------------------- | :-------------: | ----------------- |
+| Existing NSP initiates change of name server | X               | Change successful |
+| Existing NSP initiates change of name server |                 | Error             |
 
 ### AuthID format
 
