@@ -134,7 +134,7 @@ The **AuthID**, if set will be reflected in the response to the request, togethe
 
 Ref: [`info_domain.xml`](https://github.com/DK-Hostmaster/epp-xsd-files/blob/auth_id/xml/info_domain.xml)
 
-And the `domain info` response if a **AuthID** is present.
+And the `info domain` response if a **AuthID** is present.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
@@ -170,7 +170,7 @@ And the `domain info` response if a **AuthID** is present.
       </domain:infData>
     </resData>
     <extension>
-      <dkhm:authId xmlns:dkhm="urn:dkhm:params:xml:ns:dkhm-2.6">2018-11-14T09:00:00.0Z</dkhm:authId>
+      <dkhm:authIdExDate xmlns:dkhm="urn:dkhm:params:xml:ns:dkhm-2.6">2018-11-14T09:00:00.0Z</dkhm:authId>
     </extension>
     <trID>
       <clTRID>ABC-12345</clTRID>
@@ -221,19 +221,17 @@ The request for completing the change of name server via EPP (GUI availability v
             <domain:hostObj>ns1.example.com</domain:hostObj>
           </domain:ns>
         </domain:rem>
-        <domain:chg>
-          <domain:authInfo>
-            <domain:pw>DKHM1-DK-098f6bcd4621d373cade4e832627b4f6</domain:pw>
-          </domain:authInfo>
-        </domain:chg>
       </domain:update>
     </update>
+    <extension>
+      <dkhm:authId xmlns:dkhm="urn:dkhm:params:xml:ns:dkhm-2.6">DKHM1-DK-098f6bcd4621d373cade4e832627b4f6</dkhm:authId>
+    </extension>
     <clTRID>ABC-12345</clTRID>
   </command>
 </epp>
 ```
 
-Ref: [`update_domain_change_name_server_with_authid.xml`](https://github.com/DK-Hostmaster/epp-xsd-files/blob/auth_id/xml/update_domain_change_name_server_with_authid.xml)
+Ref: [`update_domain_change_name_server_with_authid_extension.xml`](https://github.com/DK-Hostmaster/epp-xsd-files/blob/auth_id/xml/update_domain_change_name_server_with_authid_extension.xml)
 
 1 This implementation can be contained to the standard EPP specification
 1 This implementation set a requirement for a constraint for a single operation per request, in order to handle the **AuthID** correctly in the AAA layer of the EPP Service application (See: References).
@@ -244,6 +242,11 @@ This XSD definition is for the proposed extension `dkhm:authIdExDate`.
 
 ```xml
   <!-- custom: authId  -->
+  <simpleType name="authId">
+    <restriction base="token" />
+  </simpleType>
+
+  <!-- custom: authId expiration date -->
   <simpleType name="authIdExDate">
     <restriction base="dateTime" />
   </simpleType>
