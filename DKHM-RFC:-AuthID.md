@@ -240,11 +240,11 @@ Ref: [`update_domain_change_name_server_with_authid.xml`](https://github.com/DK-
 
 ## XSD Definition
 
-This XSD definition is for the proposed extension `dkhm:authId`, only utilized for the proposed implementation based on a local extension.
+This XSD definition is for the proposed extension `dkhm:authIdExDate`.
 
 ```xml
   <!-- custom: authId  -->
-  <simpleType name="authId">
+  <simpleType name="authIdExDate">
     <restriction base="dateTime" />
   </simpleType>
 ```
