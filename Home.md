@@ -2,6 +2,8 @@
 
 This Wiki is aimed at supporting the EPP Service specification, especially in regard to client development.
 
+Please see the EPP service specification for details on limits etc. in regard to sandbox environment.
+
 ## Service Deployment
 
 | EPP             | Production    | Sandbox       |
