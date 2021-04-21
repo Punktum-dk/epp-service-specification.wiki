@@ -10,7 +10,7 @@ Please see the EPP service specification for details on limits etc. in regard to
 | --------------- | ------------- | ------------- |
 | Service version | 3.5.1         | 4.0.0 beta 16 |
 | Load balancer version | 1.2.0 | 1.2.0 |
-| XSD revision    | [3.0](https://github.com/DK-Hostmaster/epp-xsd-files/releases/tag/3.0) | [4.2](https://github.com/DK-Hostmaster/epp-xsd-files/releases/tag/4.2) |
+| XSD revision    | [3.0](https://github.com/DK-Hostmaster/epp-xsd-files/releases/tag/3.0) | [4.3](https://github.com/DK-Hostmaster/epp-xsd-files/releases/tag/4.3) |
 | Specification revision | [3.9](https://github.com/DK-Hostmaster/epp-service-specification/releases/tag/3.9) | [4.0](https://github.com/DK-Hostmaster/epp-service-specification) _draft_ |
 
 ## Implementation Notes By Language
