@@ -13,6 +13,12 @@ Please see the EPP service specification for details on limits etc. in regard to
 | XSD revision    | [3.0](https://github.com/DK-Hostmaster/epp-xsd-files/releases/tag/3.0) | [4.3](https://github.com/DK-Hostmaster/epp-xsd-files/releases/tag/4.3) |
 | Specification revision | [3.9](https://github.com/DK-Hostmaster/epp-service-specification/releases/tag/3.9) | [4.0](https://github.com/DK-Hostmaster/epp-service-specification) _draft_ |
 
+## Implementation Guides
+
+These implementation guides are experimental and very rudimentary. They might be integrated into service specifications, but for now that act as stand-alone guides to solving a business issue or using a business process
+
+- Publish DSRECORDs Using EPP
+
 ## Implementation Notes By Language
 
 - Go
