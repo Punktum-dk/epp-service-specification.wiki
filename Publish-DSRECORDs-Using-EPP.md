@@ -1,5 +1,3 @@
-# Publish DSRECORDs Using EPP
-
 ## Introduction
 
 The steps of this guide are the following.
