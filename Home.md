@@ -18,6 +18,7 @@ Please see the EPP service specification for details on limits etc. in regard to
 These implementation guides are experimental and very rudimentary. They might be integrated into service specifications, but for now that act as stand-alone guides to solving a business issues or using a business process
 
 - [Publish DSRECORDs Using EPP](Publish-DSRECORDs-Using-EPP)
+- [Change Name Servers Using EPP](Change-Name-Servers-Using-EPP)
 
 ## Implementation Notes By Language
 
