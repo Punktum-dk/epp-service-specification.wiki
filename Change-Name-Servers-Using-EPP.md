@@ -8,9 +8,9 @@ The steps of this guide are the following.
 1. See information on domain name if any newly added name servers are present
 1. Check zone for name servers
 
-The guide expects familarity with DNS and EPP.
+The guide expects familiarity with DNS and EPP.
 
-## Authenticate towards the DKH Hostmaster EPP service
+## Authenticate towards the DK Hostmaster EPP service
 
 Authentication towards the DK Hostmaster EPP service is done using the `login` command.
 
@@ -118,8 +118,8 @@ EPP Domain Info response:
                 <domain:contact type="billing">DHA666-DK</domain:contact>
                 <domain:contact type="admin">DKHM1-DK</domain:contact>
                 <domain:ns>
-                    <domain:hostObj>auth01.ns.dk-hostmaster.dk</domain:hostObj>
-                    <domain:hostObj>auth02.ns.dk-hostmaster.dk</domain:hostObj>
+                    <domain:hostObj>ns1.example.com</domain:hostObj>
+                    <domain:hostObj>ns2.example.com</domain:hostObj>
                 </domain:ns>
                 <domain:clID>DKHM1-DK</domain:clID>
                 <domain:crID>DKHM1-DK</domain:crID>
@@ -143,8 +143,8 @@ The current name servers are specified in the section: `domain:ns`.
 
 ```xml
 <domain:ns>
-    <domain:hostObj>auth01.ns.dk-hostmaster.dk</domain:hostObj>
-    <domain:hostObj>auth02.ns.dk-hostmaster.dk</domain:hostObj>
+    <domain:hostObj>ns1.example.com</domain:hostObj>
+    <domain:hostObj>ns2.example.com</domain:hostObj>
 </domain:ns>
 ```
 
@@ -168,14 +168,14 @@ Our EPP Domain Update request:
         <domain:name>eksempel.dk</domain:name>
         <domain:add>
             <domain:ns>
-                <domain:hostObj>ns1.example.com</domain:hostObj>
-                <domain:hostObj>ns2.example.com</domain:hostObj>
+                <domain:hostObj>auth01.ns.dk-hostmaster.dk</domain:hostObj>
+                <domain:hostObj>auth02.ns.dk-hostmaster.dk</domain:hostObj>
             </domain:ns>
         </domain:add>
         <domain:rem>
             <domain:ns>
-                <domain:hostObj>auth01.ns.dk-hostmaster.dk</domain:hostObj>
-                <domain:hostObj>auth02.ns.dk-hostmaster.dk</domain:hostObj>
+                <domain:hostObj>ns1.example.com</domain:hostObj>
+                <domain:hostObj>ns2.example.com</domain:hostObj>
             </domain:ns>
         </domain:rem>
         <domain:chg/>
@@ -273,8 +273,8 @@ EPP Info domain response:
                 <domain:contact type="billing">DHA666-DK</domain:contact>
                 <domain:contact type="admin">DKHM1-DK</domain:contact>
                 <domain:ns>
-                    <domain:hostObj>ns1.example.com</domain:hostObj>
-                    <domain:hostObj>ns2.example.com</domain:hostObj>
+                    <domain:hostObj>auth01.ns.dk-hostmaster.dk</domain:hostObj>
+                    <domain:hostObj>auth02.ns.dk-hostmaster.dk</domain:hostObj>
                 </domain:ns>
                 <domain:clID>DKHM1-DK</domain:clID>
                 <domain:crID>DKHM1-DK</domain:crID>
