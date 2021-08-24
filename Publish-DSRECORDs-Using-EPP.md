@@ -8,9 +8,9 @@ The steps of this guide are the following.
 1. See information on domain name if any newly added DSRECORDS are present
 1. Check zone for DSRECORDs
 
-The guide expects familarity with DNS, EPP and DNSSEC.
+The guide expects familiarity with DNS, EPP and DNSSEC.
 
-## Authenticate towards the DKH Hostmaster EPP service
+## Authenticate towards the DK Hostmaster EPP service
 
 Authentication towards the DK Hostmaster EPP service is done using the `login` command.
 
@@ -140,7 +140,7 @@ EPP Domain Info response:
 </epp>
 ```
 
-No DSRECORDs are defined, thet would be included in the `<extension>` part if they where defined.
+No DSRECORDs are defined, they would be included in the `<extension>` part if they where defined.
 
 The `domain info` command is described in details in [the EPP Service Specification](https://github.com/DK-Hostmaster/epp-service-specification#domain-info).
 
@@ -214,7 +214,7 @@ The `domain update` command is described in details in [the EPP Service Specific
 
 ## See information on domain name if any newly added DSRECORDS are present
 
-To see if change we are about to make is viable we query the information on the domain name using the `domain info` command.
+To see if the data associated with the change we just made we can use the `domain info` command.
 
 EPP Info domain request:
 
