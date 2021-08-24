@@ -197,7 +197,7 @@ Here we specify:
 
 There are some important rules, to which the provided data has to adhere:
 
-1. The sum of name servers have to be at a minimum of 2 and a maximum of 13
+1. The sum of name servers have to be at a minimum of 2 and a maximum of 7
 1. The added name servers have to respond for the domain name
 
 If the above rules are not met the operation will result in an error.
