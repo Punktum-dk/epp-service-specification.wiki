@@ -178,10 +178,11 @@ Our EPP Domain Update request:
                 <domain:hostObj>ns2.example.com</domain:hostObj>
             </domain:ns>
         </domain:rem>
-        <domain:chg/>
-        <domain:authInfo>
-            <domain:pw>DKHM1-DK-098f6bcd4621d373cade4e832627b4f6</domain:pw>
-        </domain:authInfo>
+        <domain:chg>
+            <domain:authInfo>
+                <domain:pw>DKHM1-DK-098f6bcd4621d373cade4e832627b4f6</domain:pw>
+            </domain:authInfo>
+        </domain:chg>
       </domain:update>
     </update>
     <clTRID>83f11a33a58b63735eb5974a6681c852</clTRID>
