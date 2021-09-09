@@ -10,34 +10,40 @@ Secondarily the release introduces a new process for changing name servers for a
 
 More specific details are listed below.
 
-- The procedures for renewal and application/creation are not being changed, in regard to use and protocol, however the business policies in relation to these operations, do however change, since the billing operation changes with the introduction with the use of registrar accounting, based on a prepaid model. Please see the article: "Registrar account for all registrars", ref: https://www.dk-hostmaster.dk/en/registrar-account-all-registrars
+- The procedures for renewal and application/creation are not being changed, in regard to use and protocol, however the business policies in relation to these operations, do change, since the billing operation changes with the introduction with the use of registrar accounting, based on a prepaid model. Please see the article: "[Registrar account for all registrars](https://www.dk-hostmaster.dk/en/registrar-account-all-registrars)"
 
-- With the new accounting model, we introduction of support for balance command based on the VeriSign extension, please see: https://www.verisign.com/assets/epp-sdk/verisign_epp-extension_balance_v01.html
+- With the new accounting model, we introduction of support for balance command in EPP based on [the VeriSign extension](https://www.verisign.com/assets/epp-sdk/verisign_epp-extension_balance_v01.html). See the [EPP Service Specification](https://github.com/DK-Hostmaster/epp-service-specification#balance-and-prepaid-account)
 
-- The support for more models, introduces the optional extension dkhm:management, which can be used to overwrite the specified default settings for the registrar account. Please see the release announcement for the registrar portal for details on the handling and setting of defaults. The extension can be used for domain applications using the domain create command and the creation of users using the create contact command
+- The support for two management models, introduces the optional extension `dkhm:management`, which can be used to overwrite the specified default settings for the registrar account. Please see [the release documentation for the registrar portal version 3.0.0](https://github.com/DK-Hostmaster/rp-service-specification/wiki/Release-Notes#release-300-of-the-registrar-portal-service-rp) for details on the handling and setting of defaults. The extension can be used for domain applications using the domain create command and the creation of users using the create contact command. See the [EPP Service Specifcation](https://github.com/DK-Hostmaster/epp-service-specification#dkhmmanagement)
 
-. In conjunction with the initial setting for management model, the EPP service is opened for transfer between registrar portfolios using the transfer domain command, which will be based on AuthInfo tokens. In addition to the transfer command, we introduce the use of the withdraw command based on the extension implemented by Norid, see: https://teknisk.norid.no/uploads/2019/11/EPP_Interface_Specification.1e1.pdf (PDF)
+- In conjunction with the initial setting for management model, the EPP service is opened for transfer between registrar portfolios using the transfer domain command, which will be based on AuthInfo tokens. See the [EPP Service Specification](https://github.com/DK-Hostmaster/epp-service-specification#transfer-domain)
 
-- With the introduction of registrar management, the delete domain command is implemented to support cancellation of domain name subscriptions
+- In addition to the transfer command, we introduce the use of the withdraw command based on [the extension specified by Norid](https://teknisk.norid.no/uploads/2019/11/EPP_Interface_Specification.1e1.pdf) (PDF). See the [EPP Service Specification](https://github.com/DK-Hostmaster/epp-service-specification#withdraw)
 
-- With the introduction of the delete command (above) the ability to restore domain name subscription that have been cancelled, all via update domain command based on RFC:3915, ref: https://datatracker.ietf.org/doc/html/rfc3915
+- With the introduction of registrar management, the delete domain command is implemented to support cancellation of domain name subscriptions. See the [EPP Service Specification](https://github.com/DK-Hostmaster/epp-service-specification#delete-domain)
+
+- With the introduction of the delete command (above) the ability to restore domain name subscription that have been cancelled, all via update domain command based on [RFC:3915](https://datatracker.ietf.org/doc/html/rfc3915). See the [EPP Service Specification](https://github.com/DK-Hostmaster/epp-service-specification#restore-domain)
 
 - With registrar model, the EPP service also opens for a more wide administration of contact/user data, via the update contact command
 
 - The update domain command has been extended to support:
 
-  - Setting and unsetting autorizations (AuthInfo) for both transfer of domain names and change of name servers
+  - Setting and unsetting autorizations (AuthInfo) for both transfer of domain names and change of name servers. See the [EPP Service Specification](https://github.com/DK-Hostmaster/epp-service-specification#setting-authinfo)
 
-  - Support for change of name servers directly via authorization based on AuthInfo
+  - Support for change of name servers directly via authorization based on AuthInfo. See the [EPP Service Specification](https://github.com/DK-Hostmaster/epp-service-specification#add-name-server)
 
-- The domain info command has been extended to support presentation of the expiration of an anthorization (AuthInfo) via the extension: dkhm::authInfoExDate
+- The domain info command has been extended to support presentation of the expiration of an anthorization (AuthInfo) via the extension: `dkhm::authInfoExDate`. See the [EPP Service Service Specification](https://github.com/DK-Hostmaster/epp-service-specification#domain-info)
 
-- The status codes for domain names presented via the domain info command has been revisitied and now support and reflect the registrant management model
+- The status codes for domain names presented via the domain info command has been revisited and now support and reflect the registrar and registrant management models. See the [EPP Service Specification](https://github.com/DK-Hostmaster/epp-service-specification#domain-status-codes)
 
-- The process for changing registrants via the domain update command has been extended to support change of registrants under registrar management
+- The status codes for contact objects presented via the contact info command has also revisited. See the [EPP Service Specification](https://github.com/DK-Hostmaster/epp-service-specification#contact-status-codes)
 
-- This version of the EPP service uses version 4.3 of the DK Hostmaster EPP XSD, please see: https://github.com/DK-Hostmaster/epp-xsd-files
+- The status codes for host object presented via the host info command has been revisited. See the [EPP Service Specification](https://github.com/DK-Hostmaster/epp-service-specification#host-status-codes)
 
-- The rules for validation of the dkhm:orderConfirmationToken have been sharpened, limiting the EPOCH  token to be specified as seconds as the supported resolution
+- The process for changing registrants via the domain update command has been extended to support change of registrants under registrar management. See the [EPP Service Specification](https://github.com/DK-Hostmaster/epp-service-specification#change-registrant)
 
-- All EPP implementation details described in this announcement are documented in version 4.0 of the EPP Service Specification, please see: https://github.com/DK-Hostmaster/epp-service-specification
+- This version of the EPP service uses [version 4.3 of the DK Hostmaster EPP XSD](https://github.com/DK-Hostmaster/epp-xsd-files/tree/4.3)
+
+- The rules for validation of the `dkhm:orderConfirmationToken` have been sharpened, limiting the EPOCH  token to be specified as seconds as the supported resolution. See [EPP Service Specification](https://github.com/DK-Hostmaster/epp-service-specification#create-domain)
+
+- All EPP implementation details described in this announcement are documented in [version 4.0 of the EPP Service Specification](https://github.com/DK-Hostmaster/epp-service-specification)
