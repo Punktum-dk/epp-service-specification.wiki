@@ -1,3 +1,6 @@
+These are the release notes for the DK Hostmaster EPP Service, they are added here to support the service specification to which they are related.
+
+Historic releases will not be added at this time.
 # Release 4.0.0 of the EPP service
 
 This major release primarily introduces support for registrar/registrant management model. The article "New basis for collaboration between registrars and DK Hostmaster", ref: https://www.dk-hostmaster.dk/en/new-basis-collaboration-between-registrars-and-dk-hostmaster outlines the overall concept.
