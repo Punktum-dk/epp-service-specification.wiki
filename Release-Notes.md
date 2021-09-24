@@ -2,6 +2,11 @@ These are the release notes for the DK Hostmaster EPP Service, they are added he
 
 Historic releases will not be added at this time.
 
+# Release 4.0.2 of the EPP service
+
+- Corrected error handling on change of billing contact for a domain name, it would indicate success upon error
+- The creation of domain names for registrar management, now presents an error if proxy or billing is specified as these are implicitly the registrar, this is documented in revision 4.1 of the EPP service specification
+
 # Release 4.0.1 of the EPP service
 
 - Addressing an issue with internal handling of authentication requests
