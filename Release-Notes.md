@@ -2,6 +2,10 @@ These are the release notes for the DK Hostmaster EPP Service, they are added he
 
 Historic releases will not be added at this time.
 
+# Release 4.0.3 of the EPP service
+
+- Addresses issue with registrar default setting for choice of management model not being used, resulting in an error: `Specified user handle not permitted without handling by registrar` (`2306`) when asserting the contact specified as the designated registrant
+
 # Release 4.0.2 of the EPP service
 
 - Corrected error handling on change of billing contact for a domain name, it would indicate success upon error
