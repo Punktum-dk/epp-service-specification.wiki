@@ -6,7 +6,7 @@ Historic releases will not be added at this time.
 
 This is a major bug fix release, addressing:
 
-- Registrar default setting for choice of management was model not being used, resulting in an error: `Specified user handle not permitted without handling by registrar` (`2306`) when asserting the contact specified as the designated registrant
+- Registrar default setting for choice of management model was not being used, resulting in an error: `Specified user handle not permitted without handling by registrar` (`2306`) when asserting the contact specified as the designated registrant
 
 # Release 4.0.2 of the EPP service
 
