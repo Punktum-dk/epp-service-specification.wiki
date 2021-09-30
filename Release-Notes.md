@@ -2,6 +2,12 @@ These are the release notes for the DK Hostmaster EPP Service, they are added he
 
 Historic releases will not be added at this time.
 
+# Release 4.0.4 of the EPP service
+
+This is a major bug fix release, addressing:
+
+- Error in account number resolution for service users, when attempting to check credit for prepaid account for domain name applications
+
 # Release 4.0.3 of the EPP service
 
 This is a major bug fix release, addressing:
