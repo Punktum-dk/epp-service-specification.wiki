@@ -4,17 +4,23 @@ Historic releases will not be added at this time.
 
 # Release 4.0.3 of the EPP service
 
-- Addresses issue with registrar default setting for choice of management model not being used, resulting in an error: `Specified user handle not permitted without handling by registrar` (`2306`) when asserting the contact specified as the designated registrant
+This is a major bug fix release, addressing:
+
+- Registrar default setting for choice of management was model not being used, resulting in an error: `Specified user handle not permitted without handling by registrar` (`2306`) when asserting the contact specified as the designated registrant
 
 # Release 4.0.2 of the EPP service
 
+This is a major bug fix release, addressing:
+
 - Corrected error handling on change of billing contact for a domain name, it would indicate success upon error
-- The creation of domain names for registrar management, now presents an error if proxy or billing is specified as these are implicitly the registrar, this is documented in revision 4.1 of the EPP service specification
+- The creation of domain names for registrar management, now presents an error if the proxy or billing contacts are specified, these should not be specified for when applying for a domain name under registrar management, since these are implicitly the registrar. Specifying seperate proxy or billing contacts is only supported for registrant managed domain names. The error code `2306`  now listed in the [revision 4.1 of the EPP service specification](https://github.com/DK-Hostmaster/epp-service-specification/tree/4.1#create-domain) for the create domain command
 
 # Release 4.0.1 of the EPP service
 
+This is a minor bug fix release, addressing:
+
 - Addressing an issue with internal handling of authentication requests
-- A minor correction to XML output for response to info domain, which indicated an issue in our logs 
+- A minor correction to XML output for response to info domain, which indicated an issue in our logs
 
 # Release 4.0.0 of the EPP service
 
