@@ -2,6 +2,13 @@ These are the release notes for the DK Hostmaster EPP Service, they are added he
 
 Historic releases will not be added at this time.
 
+# Release 4.0.5 of the EPP service
+
+This is a minor bug fix release, addressing:
+
+- DSRECORDS with `keytag` zero (`0`), would not render correctly in responses to domain info
+- Indication of a flush/deletion in conjunction with a addition of DSRECORDs, where no DSRECORDs would be present would result in an missing privilege error
+
 # Release 4.0.4 of the EPP service
 
 This is a major bug fix release, addressing:
