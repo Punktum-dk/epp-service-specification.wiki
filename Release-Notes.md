@@ -8,6 +8,7 @@ This is a minor bug fix release, addressing:
 
 - DSRECORDS with `keytag` zero (`0`), would not render correctly in responses to domain info
 - Indication of a flush/deletion in conjunction with a addition of DSRECORDs, where no DSRECORDs would be present would result in a missing privilege error
+- Adjustment of recipient resolution for poll messages for asynchronous operations, requiring update of the domain application processor to version 6.0.0
 
 # Release 4.0.4 of the EPP service
 
