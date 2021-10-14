@@ -2,6 +2,14 @@ These are the release notes for the DK Hostmaster EPP Service, they are added he
 
 Historic releases will not be added at this time.
 
+# Release 4.0.6 of the EPP service
+
+This is a minor bug fix release, addressing:
+
+- When initiating a manual renewal it was not possible/supported to specify the domain name in punycode
+- EPP would not decline domain name applications, communicated via the domain create command, if the domain name was already created or enqueued. The domain application processor would be the provider of the response, instead of short-cutting the process in the EPP service
+- EPP service users would not be able to see the balance of the registrar account via the balance command. Do note that this fix does not address the observed issues with performance for getting the balance
+
 # Release 4.0.5 of the EPP service
 
 This is a minor bug fix release, addressing:
