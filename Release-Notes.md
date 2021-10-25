@@ -7,7 +7,7 @@ Historic releases will not be added at this time.
 
 This is a minor bug fix release, addressing:
 
-- Removal of notifcation sent to registrant upon manual renewal of a registrar managed domain name
+- Removal of notification sent to registrant upon manual renewal of a registrar managed domain name
 
 # Release 4.0.6 of the EPP service
 
