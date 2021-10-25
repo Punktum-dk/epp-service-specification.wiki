@@ -8,7 +8,7 @@ Please see the EPP service specification for details on limits etc. in regard to
 
 | EPP             | Production    | Sandbox       |
 | --------------- | ------------- | ------------- |
-| Service version | [4.0.5](https://github.com/DK-Hostmaster/epp-service-specification/wiki/Release-Notes#release-405-of-the-epp-service) | [4.0.5](https://github.com/DK-Hostmaster/epp-service-specification/wiki/Release-Notes#release-405-of-the-epp-service) |
+| Service version | [4.0.7](https://github.com/DK-Hostmaster/epp-service-specification/wiki/Release-Notes#release-407-of-the-epp-service) | [4.0.7](https://github.com/DK-Hostmaster/epp-service-specification/wiki/Release-Notes#release-407-of-the-epp-service) |
 | Load balancer version | 1.2.0 | 1.2.0 |
 | XSD revision    | [4.3](https://github.com/DK-Hostmaster/epp-xsd-files/tree/4.3) | [4.3](https://github.com/DK-Hostmaster/epp-xsd-files/tree/4.3) |
 | Specification revision | [4.2](https://github.com/DK-Hostmaster/epp-service-specification/tree/4.2) | [4.2](https://github.com/DK-Hostmaster/epp-service-specification/tree/4.2) |

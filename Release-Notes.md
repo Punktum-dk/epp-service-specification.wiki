@@ -2,6 +2,13 @@ These are the release notes for the DK Hostmaster EPP Service, they are added he
 
 Historic releases will not be added at this time.
 
+
+# Release 4.0.7 of the EPP service
+
+This is a minor bug fix release, addressing:
+
+- Removal of notifcation sent to registrant upon manual renewal of a registrar managed domain name
+
 # Release 4.0.6 of the EPP service
 
 This is a minor bug fix release, addressing:
