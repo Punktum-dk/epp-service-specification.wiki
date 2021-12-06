@@ -6,6 +6,10 @@ Historic releases will not be added at this time.
 
 - We have addressed the issue of the expiry dates being dependent on the status of the underlying financial transactions. The expiry dates are now only updated when the period is changed by renewals or cancellations. This addresses the issue on "[Known Issues](https://www.dk-hostmaster.dk/en/known-issues)" listed as \#9902
 
+- We have adjusted the business rules in relation to editing registrants under registrar management, so this is now possible via EPP and the registrar portal (RP) as the proxy role. This addresses the issue on the "[Known Issues](https://www.dk-hostmaster.dk/en/known-issues)" list, identified as \#9944
+
+- For the same feature (above) we have disabled the notification from DK Hostmaster to the registrant, any necessary communication is expected handled by the registrar
+
 - We have improved the authorization token format. This addresses [the related issue listed on our roadmap](https://github.com/DK-Hostmaster/Roadmap/issues/40). The format and feature has been added to the [EPP service specifcation version 4.4](https://github.com/DK-Hostmaster/epp-service-specification/tree/4.4). Do note the implemenation is backwards compatible so already issued and active authorizations are still supported
 
 - Implemented error handling for change of ownership proces where the specificed registrant is similar to the existing registrant
