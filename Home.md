@@ -8,10 +8,10 @@ Please see the EPP service specification for details on limits etc. in regard to
 
 | EPP             | Production    | Sandbox       |
 | --------------- | ------------- | ------------- |
-| Service version | [4.0.7](https://github.com/DK-Hostmaster/epp-service-specification/wiki/Release-Notes#release-407-of-the-epp-service) | [4.0.7](https://github.com/DK-Hostmaster/epp-service-specification/wiki/Release-Notes#release-407-of-the-epp-service) |
+| Service version | [4.1.0](https://github.com/DK-Hostmaster/epp-service-specification/wiki/Release-Notes#release-410-of-the-epp-service) | [4.1.0](https://github.com/DK-Hostmaster/epp-service-specification/wiki/Release-Notes#release-410-of-the-epp-service) |
 | Load balancer version | 1.2.0 | 1.2.0 |
 | XSD revision    | [4.3](https://github.com/DK-Hostmaster/epp-xsd-files/tree/4.3) | [4.3](https://github.com/DK-Hostmaster/epp-xsd-files/tree/4.3) |
-| Specification revision | [4.3](https://github.com/DK-Hostmaster/epp-service-specification/tree/4.3) | [4.3](https://github.com/DK-Hostmaster/epp-service-specification/tree/4.3) |
+| Specification revision | [4.4](https://github.com/DK-Hostmaster/epp-service-specification/tree/4.4) | [4.4](https://github.com/DK-Hostmaster/epp-service-specification/tree/4.4) |
 
 :arrow_heading_down: indicates a service/component version is falling behind
 
