@@ -2,6 +2,14 @@ These are the release notes for the DK Hostmaster EPP Service, they are added he
 
 Historic releases will not be added at this time.
 
+# Release 4.1.1 of the EPP service
+
+This is a minor bug fix release, addressing:
+
+- Support for `_` in company names, the CVR register is quite liberal in it's set of allowed characters and it is no authoritative specification is available
+
+- The poll messages for registrars upon withdraw would contain some extra XML, which did not make sense in the context of the poll message, this has been removed
+
 # Release 4.1.0 of the EPP service
 
 - We have addressed the issue of the expiry dates being dependent on the status of the underlying financial transactions. The expiry dates are now only updated when the period is changed by renewals or cancellations. This addresses the issue on "[Known Issues](https://www.dk-hostmaster.dk/en/known-issues)" listed as \#9902
