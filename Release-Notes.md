@@ -2,6 +2,13 @@ These are the release notes for the DK Hostmaster EPP Service, they are added he
 
 Historic releases will not be added at this time.
 
+# Release 4.2.0 of the EPP service
+
+- Addition of EPP poll messages related to domain transfers [known issue #9863]
+- Addition of EPP poll messages related to change of ownership [known issue #9979]
+- Allow manual renewal up to the expiration date for a domain [known issue #10288]
+- Correction of error in EPP when attempting to become/remove payer using EPP service user
+
 # Release 4.1.1 of the EPP service
 
 This is a minor bug fix release, addressing:
