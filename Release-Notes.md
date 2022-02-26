@@ -2,6 +2,12 @@ These are the release notes for the DK Hostmaster EPP Service, they are added he
 
 Historic releases will not be added at this time.
 
+# Release 4.3.0 of the EPP service
+
+- Improvement of return codes and error messages prohibiting and blocking transfers [known issue #10012]
+- Addition of data (VAT, EAN and P-number) to contact info response
+- Correction of status codes related to change of nameserver
+
 # Release 4.2.0 of the EPP service
 
 - Addition of EPP poll messages related to domain transfers [known issue #9863]
