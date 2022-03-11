@@ -1,6 +1,10 @@
 These are the release notes for the DK Hostmaster EPP Service, they are added here to support the service specification to which they are related.
 
-Historic releases will not be added at this time.
+# Release 4.3.1 of the EPP service
+
+- Secondary email not updated (EPP)
+- Remove unneeded limitations during nameserver change on registrar managed domains (EPP)
+- Correct error message when attempting to flush DSRECORDS on domain without privilege (EPP) 
 
 # Release 4.3.0 of the EPP service
 
