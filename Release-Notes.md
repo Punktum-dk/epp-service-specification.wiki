@@ -1,10 +1,19 @@
 These are the release notes for the DK Hostmaster EPP Service, they are added here to support the service specification to which they are related.
 
+# Release 4.4.0 of the EPP service
+
+- Improved user match on contact creation when using AUTO instead of FORCE 
+- Improved performance monitoring capabilities
+- Incorrect error messages on transfer being denied due to contact ID control status
+- Error when attempting to flush and add DSRECORDS when no records exists
+- Duplicated registrant email receipts on redelegation
+- Incorrect error code returned when trying to add DSRECORDS is being denied due to missing priveledge
+
 # Release 4.3.1 of the EPP service
 
-- Secondary email not updated (EPP)
-- Remove unneeded limitations during nameserver change on registrar managed domains (EPP)
-- Correct error message when attempting to flush DSRECORDS on domain without privilege (EPP) 
+- Secondary email not updated
+- Remove unneeded limitations during nameserver change on registrar managed domains
+- Correct error message when attempting to flush DSRECORDS on domain without privilege
 
 # Release 4.3.0 of the EPP service
 
