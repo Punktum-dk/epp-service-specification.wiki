@@ -1,5 +1,17 @@
 These are the release notes for the DK Hostmaster EPP Service, they are added here to support the service specification to which they are related.
 
+# Release 4.5.0 of the EPP service (SANDBOX only)
+
+### Features
+* Added resData section including domain for all relevant poll messages [known issue #1937]
+* Using external source for validation of EAN number (electonic invoice address for public Danish, Greenland og Faeroese institutions) submitted via the dkhm:EAN extension in create and update contact
+* Do not allow EAN to be submitted for non Danish, Greenland or Faeroese public institutions
+* Do not issue approval request on create nameserver for linked NSA [known issue #1950]
+### Bug fixes
+* Allow EPP service user to request change of name server administrator (NSA)
+* Error is returned after successful withdraw command
+* Make contact:voice a required field
+
 # Release 4.4.0 of the EPP service
 
 - Improved user match on contact creation when using AUTO instead of FORCE 
