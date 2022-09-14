@@ -1,6 +1,6 @@
 These are the release notes for the DK Hostmaster EPP Service, they are added here to support the service specification to which they are related.
 
-# Release 4.5.0 of the EPP service (SANDBOX only)
+# Release 4.5.0 of the EPP service
 
 ### Features
 * Added resData section including domain for all relevant poll messages [known issue #1937]
