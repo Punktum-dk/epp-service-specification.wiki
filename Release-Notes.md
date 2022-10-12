@@ -1,7 +1,8 @@
 These are the release notes for the DK Hostmaster EPP Service, they are added here to support the service specification to which they are related.
 
-# PLANNED - Release 4.6.0 of the EPP service
+# PLANNED
 
+## Release 4.6.0 of the EPP service
 ### Features
 * Allow NSA to modify DNSSEC on registrar handled domains [known issue #2043]
 ### Bug fixes
@@ -10,8 +11,9 @@ These are the release notes for the DK Hostmaster EPP Service, they are added he
 * domain:paDate incorrectly formatted [known issue #2066]
 * host:create triggers request to linked NSA on non .dk nameservers [known issue #2071]
 
-# Release 4.5.0 of the EPP service
+# COMPLETED
 
+## Release 4.5.0 of the EPP service
 ### Features
 * Added resData section including domain for all relevant poll messages [known issue #1937]
 * Using external source for validation of EAN number (electonic invoice address for public Danish, Greenland og Faeroese institutions) submitted via the dkhm:EAN extension in create and update contact
@@ -22,8 +24,7 @@ These are the release notes for the DK Hostmaster EPP Service, they are added he
 * Error is returned after successful withdraw command
 * Make contact:voice a required field
 
-# Release 4.4.0 of the EPP service
-
+## Release 4.4.0 of the EPP service
 - Improved user match on contact creation when using AUTO instead of FORCE 
 - Improved performance monitoring capabilities
 - Incorrect error messages on transfer being denied due to contact ID control status
@@ -31,99 +32,71 @@ These are the release notes for the DK Hostmaster EPP Service, they are added he
 - Duplicated registrant email receipts on redelegation
 - Incorrect error code returned when trying to add DSRECORDS is being denied due to missing priveledge
 
-# Release 4.3.1 of the EPP service
-
+## Release 4.3.1 of the EPP service
 - Secondary email not updated
 - Remove unneeded limitations during nameserver change on registrar managed domains
 - Correct error message when attempting to flush DSRECORDS on domain without privilege
 
-# Release 4.3.0 of the EPP service
-
+## Release 4.3.0 of the EPP service
 - Improvement of return codes and error messages prohibiting and blocking transfers [known issue #10012]
 - Addition of data (VAT, EAN and P-number) to contact info response
 - Correction of status codes related to change of nameserver
 
-# Release 4.2.0 of the EPP service
-
+## Release 4.2.0 of the EPP service
 - Addition of EPP poll messages related to domain transfers [known issue #9863]
 - Addition of EPP poll messages related to change of ownership [known issue #9979]
 - Allow manual renewal up to the expiration date for a domain [known issue #10288]
 - Correction of error in EPP when attempting to become/remove payer using EPP service user
 
-# Release 4.1.1 of the EPP service
-
+## Release 4.1.1 of the EPP service
 This is a minor bug fix release, addressing:
-
 - Support for `_` in company names, the CVR register is quite liberal in it's set of allowed characters and it is no authoritative specification is available
-
 - The poll messages for registrars upon withdraw would contain some extra XML, which did not make sense in the context of the poll message, this has been removed
 
-# Release 4.1.0 of the EPP service
-
+## Release 4.1.0 of the EPP service
 - We have addressed the issue of the expiry dates being dependent on the status of the underlying financial transactions. The expiry dates are now only updated when the period is changed by renewals or cancellations. This addresses the issue on "[Known Issues](https://www.dk-hostmaster.dk/en/known-issues)" listed as \#9902
-
 - We have adjusted the business rules in relation to editing registrants under registrar management, so this is now possible via EPP and the registrar portal (RP) as the proxy role. This addresses the issue on the "[Known Issues](https://www.dk-hostmaster.dk/en/known-issues)" list, identified as \#9944
-
 - For the same feature (above) we have disabled the notification from DK Hostmaster to the registrant, any necessary communication is expected handled by the registrar
-
 - We have improved the authorization token format. This addresses [the related issue listed on our roadmap](https://github.com/DK-Hostmaster/Roadmap/issues/40). The format and feature has been added to the [EPP service specifcation version 4.4](https://github.com/DK-Hostmaster/epp-service-specification/tree/4.4). Do note the implementation is backwards compatible so already issued and active authorizations are still supported
-
 - Implemented error handling for change of ownership proces where the specificed registrant is similar to the existing registrant
-
 - Fixed issue with applications for domain names offered from waiting list, where the support for not using the authorization code resulted in an error
-
 - Correction to TLD handling where some TLDs where not recognized
 
-# Release 4.0.7 of the EPP service
-
+## Release 4.0.7 of the EPP service
 A feature and bug fix release
-
 - Removal of notification sent to registrant upon manual renewal of a registrar managed domain name
 
-# Release 4.0.6 of the EPP service
-
+## Release 4.0.6 of the EPP service
 This is a minor bug fix release, addressing:
-
 - When initiating a manual renewal it was not possible/supported to specify the domain name in punycode
 - EPP would not decline domain name applications, communicated via the domain create command, if the domain name was already created or enqueued. The domain application processor would be the provider of the response, instead of short-cutting the process in the EPP service
 - EPP service users would not be able to see the balance of the registrar account via the balance command. Do note that this fix does not address the observed issues with performance for getting the balance
 
-# Release 4.0.5 of the EPP service
-
+## Release 4.0.5 of the EPP service
 This is a minor bug fix release, addressing:
-
 - DSRECORDS with `keytag` zero (`0`), would not render correctly in responses to domain info
 - Indication of a flush/deletion in conjunction with a addition of DSRECORDs, where no DSRECORDs would be present would result in a missing privilege error
 - Adjustment of recipient resolution for poll messages for asynchronous operations, requiring update of the domain application processor to version 6.0.0
 
-# Release 4.0.4 of the EPP service
-
+## Release 4.0.4 of the EPP service
 This is a major bug fix release, addressing:
-
 - Error in account number resolution for service users, when attempting to check credit for prepaid account for domain name applications
 
-# Release 4.0.3 of the EPP service
-
+## Release 4.0.3 of the EPP service
 This is a major bug fix release, addressing:
-
 - Registrar default setting for choice of management model was not being used, resulting in an error: `Specified user handle not permitted without handling by registrar` (`2306`) when asserting the contact specified as the designated registrant
 
-# Release 4.0.2 of the EPP service
-
+## Release 4.0.2 of the EPP service
 This is a major bug fix release, addressing:
-
 - Corrected error handling on change of billing contact for a domain name, it would indicate success upon error
 - The creation of domain names for registrar management, now presents an error if the proxy or billing contacts are specified, these should not be specified for when applying for a domain name under registrar management, since these are implicitly the registrar. Specifying seperate proxy or billing contacts is only supported for registrant managed domain names. The error code `2306`  now listed in the [revision 4.1 of the EPP service specification](https://github.com/DK-Hostmaster/epp-service-specification/tree/4.1#create-domain) for the create domain command
 
-# Release 4.0.1 of the EPP service
-
+## Release 4.0.1 of the EPP service
 This is a minor bug fix release, addressing:
-
 - Addressing an issue with internal handling of authentication requests
 - A minor correction to XML output for response to info domain, which indicated an issue in our logs
 
-# Release 4.0.0 of the EPP service
-
+## Release 4.0.0 of the EPP service
 This major release primarily introduces support for registrar/registrant management model. The article "[New basis for collaboration between registrars and DK Hostmaster](https://www.dk-hostmaster.dk/en/new-basis-collaboration-between-registrars-and-dk-hostmaster)" outlines the overall concept.
 
 Secondarily the release introduces a new process for changing name servers for a domain name registered with the DK Hostmaster registry.
