@@ -1,5 +1,15 @@
 These are the release notes for the DK Hostmaster EPP Service, they are added here to support the service specification to which they are related.
 
+# PLANNED - Release 4.6.0 of the EPP service
+
+### Features
+* Allow NSA to modify DNSSEC on registrar handled domains [known issue #2043]
+### Bug fixes
+* Possible to transfer domain name to yourself [known issue #1954]
+* Missing receipt to former NSA on completed domain redelegation [known issue #2038]
+* domain:paDate incorrectly formatted [known issue #2066]
+* host:create triggers request to linked NSA on non .dk nameservers [known issue #2071]
+
 # Release 4.5.0 of the EPP service
 
 ### Features
