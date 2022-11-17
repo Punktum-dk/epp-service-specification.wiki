@@ -1,6 +1,12 @@
 These are the release notes for the DK Hostmaster EPP Service, they are added here to support the service specification to which they are related.
 
-# PLANNED
+# COMPLETED
+
+## Release 4.6.1 of the EPP service
+### Bug fixes
+* Known Issue 2171: Error when attempting REDEL on non-registrar handled domains
+* Known Issue 2150: Error updating email on register locked contact via EPP when street2 is set
+* contact:create fails when dkhm:pnumber extension is specified
 
 ## Release 4.6.0 of the EPP service
 ### Features
@@ -10,8 +16,6 @@ These are the release notes for the DK Hostmaster EPP Service, they are added he
 * Missing receipt to former NSA on completed domain redelegation [known issue #2038]
 * domain:paDate incorrectly formatted [known issue #2066]
 * host:create triggers request to linked NSA on non .dk nameservers [known issue #2071]
-
-# COMPLETED
 
 ## Release 4.5.0 of the EPP service
 ### Features
