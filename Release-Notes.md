@@ -2,6 +2,10 @@ These are the release notes for the DK Hostmaster EPP Service, they are added he
 
 # COMPLETED
 
+## Release 4.7.0 of the EPP service
+### Features
+* Known issue 2142: Allow transfer to registrar handling without triggering ID control
+
 ## Release 4.6.1 of the EPP service
 ### Bug fixes
 * Known Issue 2171: Error when attempting REDEL on non-registrar handled domains
