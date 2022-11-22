@@ -1,10 +1,12 @@
 These are the release notes for the DK Hostmaster EPP Service, they are added here to support the service specification to which they are related.
 
-# COMPLETED
+# PLANNED
 
 ## Release 4.7.0 of the EPP service
 ### Features
 * Known issue 2142: Allow transfer to registrar handling without triggering ID control
+
+# COMPLETED
 
 ## Release 4.6.1 of the EPP service
 ### Bug fixes
