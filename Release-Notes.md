@@ -3,7 +3,6 @@ These are the release notes for the DK Hostmaster EPP Service, they are added he
 # PLANNED
 ## Release 4.8.1 of the EPP service
 ### Bug fixes
-Bug fixes
 * Known Issue 2217: External redelegation with unlinked user id not possible
 * Known Issue 2236: Degraded performance of info:contact command
 
