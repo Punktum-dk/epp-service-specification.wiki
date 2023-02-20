@@ -1,12 +1,16 @@
 These are the release notes for the DK Hostmaster EPP Service, they are added here to support the service specification to which they are related.
 
-# PLANNED
+## Release 4.9.0 of the EPP service
+### Features
+* When receiving a contact:create request for a Danish user containing dkhm:EAN, the provided value is verified against the public business registry and the user will automatically be set to receive invoicing via EAN
+### Bug fixes
+* Known issue #2280: Poll message on change nameservers occacionally missing host names
+
 ## Release 4.8.1 of the EPP service
 ### Bug fixes
 * Known Issue 2217: External redelegation with unlinked user id not possible
 * Known Issue 2236: Degraded performance of info:contact command
 
-# COMPLETED
 ## Release 4.8.0 of the EPP service
 ### Features
 * Enable poll messaging on updates to and deletion of registrar handled contacts
