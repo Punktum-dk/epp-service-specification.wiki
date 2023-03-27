@@ -1,5 +1,20 @@
 These are the release notes for the DK Hostmaster EPP Service, they are added here to support the service specification to which they are related.
 
+## Release 4.10.0 of the EPP service
+### Features
+* Feature Request #2082: EPP poll message when domain status changes
+
+Various registry business processes can affect status of domains and thus what operations registrars are allowed to perform as well as payment status and expiry dates etc.
+Previously the only way for registrars to optain this information was by periodically request domain info for their entiry portfolio of domains. With this feature, poll messages are now being published instantly when these changes occur.
+
+**Limitations:**
+- This feature supports registrar handled domains only
+- Poll messages are published to REG-* user. We have are separate feature request #2263 concerning the ability to enable registrars to define which users should be the default recipient of poll messages. This feature is not yet planned for development.
+### Bug fixes
+* Known Issue #2430: Incorrect exDate in resData on domain transfer
+* Known Issue #2432: resData missing in poll message on domain deletion
+
+
 ## Release 4.9.0 of the EPP service
 ### Features
 * When receiving a contact:create request for a Danish user containing dkhm:EAN, the provided value is verified against the public business registry and the user will automatically be set to receive invoicing via EAN
