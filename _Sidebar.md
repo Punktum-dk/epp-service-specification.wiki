@@ -1,2 +1,1 @@
-- [General Information on Sandbox Environment](https://github.com/DK-Hostmaster/sandbox-environment-specification)
-
+- [General Information on Sandbox Environment](https://github.com/Punktum-dk/sandbox-environment-specification)

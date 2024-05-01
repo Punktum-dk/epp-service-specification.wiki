@@ -1,1 +1,1 @@
-DK Hostmaster A/S, MIT License
+Punktum dk A/S, MIT License
