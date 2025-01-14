@@ -3,6 +3,17 @@
 ## Release Notes
 These are the release notes for the Punktum dk Self-Service Portal. The service specification can be found here: https://github.com/Punktum-dk/epp-service-specification
 
+### EPP Version 4.12.0
+With this release it will no longer be possible to submit domain applications without indicating the registrants acceptance of Punktum dk terms and condition.
+
+Additionally the following changes are included:
+
+* contact:fax missing on contact info response
+* Error using secDNS:all
+* Error selecting administation model during domain:create
+* clTRID in responses doesn't match the request
+* contact:update fails with internal server error
+
 ### EPP Version 4.11.0
 This release contains several improvements to contact create and contact update commands, focusing on ensuring quality of received data from registrars.
 The changes are primarily related to validation of VAT and P numbers of Danish business entities by performing lookup in the Danish Business Registry (CVR)
