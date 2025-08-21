@@ -3,7 +3,19 @@
 ## Release Notes
 These are the release notes for the Punktum dk Self-Service Portal. The service specification can be found here: https://github.com/Punktum-dk/epp-service-specification
 
+### EPP Version 5.0.0
+#### Planned release date: 03-09-2025
+
+As part of this upgrade, our EPP service will be migrated to a modernized infrastructure. This new setup is a significant step forward, as it will allow us to:
+
+* Enhance Performance and Maintainability: Streamline operations and facilitate future updates.
+* Accelerate Improvements: Manage poll message content through configuration, allowing a faster turnaround on bug fixes and feature enhancements, including upcoming NIS2-related functionality.
+* Increase Flexibility: Deliver faster improvements and bug fixes to existing features.
+
+In addition, we have revised the content of several existing poll messages. They now include more detailed resData, making them clearer and more informative for your systems.
+
 ### EPP Version 4.12.0
+#### Release date: 15-01-2025
 With this release it will no longer be possible to submit domain applications without indicating the registrants acceptance of Punktum dk terms and condition.
 
 Additionally the following changes are included:
