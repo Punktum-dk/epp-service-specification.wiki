@@ -1,11 +1,21 @@
 # Punktum dk EPP Service Wiki
 
 ## Release Notes
-These are the release notes for the Punktum dk Self-Service Portal. The service specification can be found here: https://github.com/Punktum-dk/epp-service-specification
+These are the release notes for the Punktum dk EPP Service. The service specification can be found here: https://github.com/Punktum-dk/epp-service-specification
+
+### EPP Version 5.0.2
+#### Release Date: 25-09-2025
+#### Bug Fixes
+* qDate missing from poll messages
+* Validation not allowing line breaks in xsi:schemaLocation and related attributes
+* Missing support for mobilephone and secondaryEmail in contact.creat
+
+### EPP Version 5.0.1
+#### Release Date: 03-09-2025
+Minor bug fixes and improvements.
 
 ### EPP Version 5.0.0
-#### Planned release date: 03-09-2025
-
+#### Release Date: 03-09-2025
 As part of this upgrade, our EPP service will be migrated to a modernized infrastructure. This new setup is a significant step forward, as it will allow us to:
 
 * Enhance Performance and Maintainability: Streamline operations and facilitate future updates.
