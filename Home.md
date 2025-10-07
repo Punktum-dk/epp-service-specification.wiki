@@ -3,6 +3,15 @@
 ## Release Notes
 These are the release notes for the Punktum dk EPP Service. The service specification can be found here: https://github.com/Punktum-dk/epp-service-specification
 
+### EPP Version 5.1.0
+#### Release Date: 08-10-2025
+#### Features
+* Use of the dkhm:orderconfirmationToken extension is now always required by the change registrant command.
+* Is it now possible to use a REG-handle as an admin contact on a registranthandled domain. Previously this was only possible for the billing contact on a registranthandled domain.
+* It is now possible to use a REG-handle as a name server manager.
+#### Bug Fixes
+* Addition of contact:infData, domain:panData and  host:panData to poll messages, where previously missing.
+
 ### EPP Version 5.0.2
 #### Release Date: 25-09-2025
 #### Bug Fixes
