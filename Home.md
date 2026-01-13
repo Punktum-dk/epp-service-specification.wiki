@@ -3,6 +3,15 @@
 ## Release Notes
 These are the release notes for the Punktum dk EPP Service. The service specification can be found here: https://github.com/Punktum-dk/epp-service-specification
 
+### EPP Version 5.2.0
+#### Release Date: 14-01-2026
+#### Features
+* DKHM 4.5 XML Schema Definition (XSD) incorporating new data elements for enhanced functionality. These changes include two new extensions:
+  -  dkhm:sole_proprietorship A simple type containing information if the contact is a sole proprietorship company and therefore needs to have contact email hidden from public available WHOIS information.
+  -  dkhm:contact_verification A complex type containing information regarding the contact verification process and status, including who is responsible for performing the verification process (registrar/registry), which type and verification process (identity/e-mail) and status of the verification process.
+  DKHM 4.4 is still supported with this release.
+* Additional poll messages primarily regarding verification flows delegated to Punktum dk.
+
 ### EPP Version 5.1.0
 #### Release Date: 08-10-2025
 #### Features
