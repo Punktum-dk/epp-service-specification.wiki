@@ -3,6 +3,21 @@
 ## Release Notes
 These are the release notes for the Punktum dk EPP Service. The service specification can be found here: https://github.com/Punktum-dk/epp-service-specification
 
+### EPP Version 5.3.1
+#### Release Date: 27-05-2026
+#### Bug fixes
+* Error when issuing withdraw command with non Danish registrants
+* Improved error handling for phone number validation
+* Improved disconnect error messages
+
+### EPP Version 5.3.0
+#### Release Date: 19-03-2026
+#### Features
+* Pre-release of feature changes related to new administration model
+#### Bug Fixes
+* Occasional sandbox login failures
+* No priviledge reesponse after registrant failed ID validation
+
 ### EPP Version 5.2.0
 #### Release Date: 14-01-2026
 #### Features
